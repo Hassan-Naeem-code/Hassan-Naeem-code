@@ -50,7 +50,7 @@
     />
     <meta
       property="og:image"
-      content="https://hassan-naeem.com/preview.png?v=20261115b"
+      content="https://hassan-naeem.com/preview.png?v=20261125"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -73,7 +73,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://hassan-naeem.com/preview.png?v=20261115b"
+      content="https://hassan-naeem.com/preview.png?v=20261125"
     />
 
     <!-- Favicons -->
@@ -101,7 +101,7 @@
     />
 
     <!-- Styles (bump ?v= when the file changes; assets are cached as immutable) -->
-    <link rel="stylesheet" href="./assets/css/styles.css?v=20261116b" />
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261125" />
 
     <!-- Structured data: Person schema (Google rich results) -->
     <script type="application/ld+json">
@@ -111,7 +111,7 @@
   "@id": "https://hassan-naeem.com/",
   "url": "https://hassan-naeem.com/",
   "name": "Hassan Naeem — AI Engineer",
-  "dateModified": "2026-11-15",
+  "dateModified": "2026-11-25",
   "mainEntity": {
     "@type": "Person",
     "name": "Hassan Naeem",
@@ -408,21 +408,6 @@
             </div>
           </div>
 
-          <figure class="hero__portrait">
-            <img
-              src="./assets/img/hassan-naeem-480.webp"
-              srcset="
-                ./assets/img/hassan-naeem-240.webp 240w,
-                ./assets/img/hassan-naeem-480.webp 480w
-              "
-              sizes="(max-width: 900px) 112px, 300px"
-              width="480"
-              height="480"
-              alt="Hassan Naeem, AI Engineer"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </figure>
         </div>
 
         <div class="hero__marquee" aria-hidden="true">
@@ -1367,6 +1352,96 @@
             <article class="project" data-reveal>
               <div class="project__head">
                 <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-processor" />
+                </svg>
+                <div class="project__links">
+                  <a
+                    href="https://dev.to/hassannaeem/my-esp32-gadget-crashed-every-time-it-refreshed-a-token-the-bug-was-in-where-the-tasks-stack-5cp9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Read “My ESP32 gadget crashed every time it refreshed a token” on dev.to (opens in new tab)"
+                    ><svg class="icon" aria-hidden="true">
+                      <use
+                        href="/assets/img/icons.svg?v=20261116b#i-external-link-alt"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <h3>My ESP32 gadget crashed every time it refreshed a token</h3>
+              <p>
+                Building a desk gadget on an ESP32-S3 with the Muse Gadgets SDK, every token refresh triggered a reboot. The cause: a task whose <strong>stack lived in PSRAM</strong> wrote to flash while the cache was disabled. How I traced it and fixed it.
+              </p>
+              <div class="project__stack">
+                <span>Article</span><span>ESP32</span><span>Embedded C</span><span>Debugging</span>
+              </div>
+            </article>
+
+            <article class="project" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-crosshair" />
+                </svg>
+                <div class="project__links">
+                  <a
+                    href="https://dev.to/hassannaeem/my-crawler-said-1-in-7-websites-were-down-they-werent-and-retrying-made-it-worse-2hf0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Read “My crawler said 1 in 7 websites were down” on dev.to (opens in new tab)"
+                    ><svg class="icon" aria-hidden="true">
+                      <use
+                        href="/assets/img/icons.svg?v=20261116b#i-external-link-alt"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <h3>My crawler said 1 in 7 websites were down. They weren’t.</h3>
+              <p>
+                Fresh Leads flagged ~14% of sites as down when they were really blocking datacentre IPs. Retries recovered <strong>zero</strong>, so I deleted that stage (searches got 22% faster) and measured my way to a fix that works.
+              </p>
+              <div class="project__stack">
+                <span>Article</span><span>Node.js</span><span>Crawling</span><span>Debugging</span>
+              </div>
+            </article>
+
+            <article class="project" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-newspaper" />
+                </svg>
+                <div class="project__links">
+                  <a
+                    href="https://dev.to/hassannaeem/the-token-refresh-bug-that-kept-logging-our-users-out-and-took-me-3-weeks-to-solve-gm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Read “The token refresh bug that kept logging our users out” on dev.to (opens in new tab)"
+                    ><svg class="icon" aria-hidden="true">
+                      <use
+                        href="/assets/img/icons.svg?v=20261116b#i-external-link-alt"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <h3>The token refresh bug that kept logging our users out</h3>
+              <p>
+                Users with valid refresh tokens were being kicked to login. Parallel 401s were each <strong>racing to refresh</strong> the token. The fix: a single in-flight refresh with a request queue that replays once the new token lands.
+              </p>
+              <div class="project__stack">
+                <span>Article</span><span>React Native</span><span>Auth</span><span>Debugging</span>
+              </div>
+            </article>
+          </div>
+
+          <details class="more">
+            <summary class="btn btn--ghost more__toggle">
+              <span class="more__closed">Show 7 more pieces</span>
+              <span class="more__open">Show fewer pieces</span>
+              <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-arrow-right"/></svg>
+            </summary>
+            <div class="projects__grid more__grid">
+
+            <article class="project">
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
                   <use href="/assets/img/icons.svg?v=20261116b#i-newspaper" />
                 </svg>
                 <div class="project__links">
@@ -1397,7 +1472,7 @@
               </div>
             </article>
 
-            <article class="project" data-reveal>
+            <article class="project">
               <div class="project__head">
                 <svg class="icon project__icon" aria-hidden="true">
                   <use href="/assets/img/icons.svg?v=20261116b#i-brain" />
@@ -1426,7 +1501,7 @@
               </div>
             </article>
 
-            <article class="project" data-reveal>
+            <article class="project">
               <div class="project__head">
                 <svg class="icon project__icon" aria-hidden="true">
                   <use href="/assets/img/icons.svg?v=20261116b#i-robot" />
@@ -1454,15 +1529,6 @@
                 <span>Gist</span><span>Python</span><span>Agents</span>
               </div>
             </article>
-          </div>
-
-          <details class="more">
-            <summary class="btn btn--ghost more__toggle">
-              <span class="more__closed">Show 4 more pieces</span>
-              <span class="more__open">Show fewer pieces</span>
-              <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-arrow-right"/></svg>
-            </summary>
-            <div class="projects__grid more__grid">
 
             <article class="project">
               <div class="project__head">

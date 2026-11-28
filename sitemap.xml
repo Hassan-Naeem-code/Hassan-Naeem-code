@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hassan-naeem.com/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <image:image>
       <image:loc>https://hassan-naeem.com/assets/img/hassan-naeem.jpg</image:loc>
     </image:image>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://hassan-naeem.com/llms.txt</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

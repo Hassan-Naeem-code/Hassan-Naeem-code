@@ -8,7 +8,7 @@
     Dev.to: https://dev.to/hassannaeem
 
 /* SITE */
-    Last update: 2026/11/15
+    Last update: 2026/11/25
     Standards: HTML5, CSS3, ES6
     Components: Self-hosted fonts, SVG icon sprite (Unicons, Apache-2.0), schema.org Person JSON-LD, llms.txt
     Software: VS Code, Git, Vercel
