@@ -101,7 +101,7 @@
     />
 
     <!-- Styles (bump ?v= when the file changes; assets are cached as immutable) -->
-    <link rel="stylesheet" href="./assets/css/styles.css?v=20261130b" />
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261201" />
 
     <!-- Structured data: Person schema (Google rich results) -->
     <script type="application/ld+json">
@@ -409,6 +409,35 @@
             </div>
           </div>
 
+          <figure
+            class="agent"
+            role="img"
+            aria-label="Animated replay of an AI agent loop: it plans, calls tools, checks results and answers"
+          >
+            <div class="agent__bar" aria-hidden="true">
+              <span class="about__dot about__dot--red"></span>
+              <span class="about__dot about__dot--yellow"></span>
+              <span class="about__dot about__dot--green"></span>
+              <span class="agent__title">agent.run</span>
+              <span class="agent__live"><i></i>live</span>
+            </div>
+            <div class="agent__body" aria-hidden="true">
+              <p class="agent__task"><span class="agent__prompt">›</span> <span id="agent-task-text">Find 20 dentists in Austin with no website</span></p>
+              <ol class="agent__log" id="agent-log">
+                <li class="agent__line agent__line--plan"><span class="agent__tag">plan</span><span class="agent__text">search → verify → rank by fit</span></li>
+                <li class="agent__line agent__line--tool"><span class="agent__tag">tool</span><span class="agent__text">search_leads(trade="dentists", city="Austin, TX")</span></li>
+                <li class="agent__line agent__line--ok"><span class="agent__tag">result</span><span class="agent__text">184 businesses · 31 with no website</span></li>
+                <li class="agent__line agent__line--tool"><span class="agent__tag">tool</span><span class="agent__text">verify_contacts(ids=top_20)</span></li>
+                <li class="agent__line agent__line--ok"><span class="agent__tag">result</span><span class="agent__text">phones ring-tested · 18 reachable</span></li>
+                <li class="agent__line agent__line--answer"><span class="agent__tag">answer</span><span class="agent__text">18 verified leads, ranked for web design.</span></li>
+              </ol>
+            </div>
+            <div class="agent__foot" aria-hidden="true">
+              <span id="agent-step">step 6/6</span>
+              <span id="agent-tokens">1,284 tok</span>
+              <span id="agent-ms">2,140 ms</span>
+            </div>
+          </figure>
         </div>
 
         <div class="hero__marquee" aria-hidden="true">
@@ -1915,6 +1944,6 @@
       </svg>
     </a>
 
-    <script src="./assets/js/main.js?v=20261115b"></script>
+    <script src="./assets/js/main.js?v=20261201"></script>
   </body>
 </html>

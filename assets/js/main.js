@@ -133,6 +133,127 @@
     });
   });
 
+  /* ---------- Hero: live agent trace ---------- */
+  /* Replays a few illustrative agent runs (plan → tool → result → answer).
+     The HTML already holds a finished run, so without JS or with reduced
+     motion the panel simply stays as it is. Pauses while off-screen or while
+     the tab is hidden, so it never burns CPU nobody is looking at. */
+  const agent = $('.agent');
+  const agentLog = $('#agent-log');
+  if (agent && agentLog && !reducedMotion.matches) {
+    const SCENARIOS = [
+      {
+        task: 'Find 20 dentists in Austin with no website',
+        lines: [
+          ['plan', 'search → verify → rank by fit'],
+          ['tool', 'search_leads(trade="dentists", city="Austin, TX")'],
+          ['ok', '184 businesses · 31 with no website'],
+          ['tool', 'verify_contacts(ids=top_20)'],
+          ['ok', 'phones ring-tested · 18 reachable'],
+          ['answer', '18 verified leads, ranked for web design.'],
+        ],
+      },
+      {
+        task: 'Why did checkout fail for order #4821?',
+        lines: [
+          ['plan', 'read logs → match runbook → find root cause'],
+          ['tool', 'query_logs(order=4821, window="1h")'],
+          ['ok', '3 retries · each returned 402 card_declined'],
+          ['tool', 'retrieve(index="runbooks", k=4)'],
+          ['ok', 'match: "declined cards: do not retry" (0.91)'],
+          ['answer', 'The card was declined. Stop retrying 402s.'],
+        ],
+      },
+      {
+        task: 'Summarize our refund policy, with sources',
+        lines: [
+          ['plan', 'retrieve → rerank → answer with citations'],
+          ['tool', 'retrieve(index="policies", k=8)'],
+          ['ok', '8 chunks found · reranked to the best 3'],
+          ['tool', 'llm.generate(cite=true, temperature=0)'],
+          ['ok', 'grounded in 3 sources · 0 unsupported claims'],
+          ['answer', 'Full refund within 30 days, prorated after. [1][2][3]'],
+        ],
+      },
+    ];
+    const CLASS = { plan: 'plan', tool: 'tool', ok: 'ok', answer: 'answer' };
+    const TAG = { plan: 'plan', tool: 'tool', ok: 'result', answer: 'answer' };
+    const taskText = $('#agent-task-text');
+    const stepEl = $('#agent-step');
+    const tokEl = $('#agent-tokens');
+    const msEl = $('#agent-ms');
+    const fmt = n => n.toLocaleString('en-US');
+
+    let onScreen = false;
+    let wake = null;
+    const resumeIfReady = () => {
+      if (onScreen && !document.hidden && wake) { const w = wake; wake = null; w(); }
+    };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; resumeIfReady(); })
+      .observe(agent);
+    document.addEventListener('visibilitychange', resumeIfReady);
+
+    const ready = () => (onScreen && !document.hidden)
+      ? Promise.resolve()
+      : new Promise(res => { wake = res; });
+    const sleep = async ms => {
+      await new Promise(res => setTimeout(res, ms));
+      await ready();
+    };
+
+    const typeInto = async (el, text, speed) => {
+      for (let i = 1; i <= text.length; i++) {
+        el.textContent = text.slice(0, i);
+        await sleep(speed);
+      }
+    };
+
+    const run = async () => {
+      let n = 1; // the HTML already shows scenario 0, so start with the next one
+      await sleep(2600);
+      for (;;) {
+        const sc = SCENARIOS[n % SCENARIOS.length];
+        agent.classList.add('is-fading');
+        await sleep(500);
+        agentLog.textContent = '';
+        taskText.textContent = '';
+        agent.classList.remove('is-fading');
+        let tokens = 0, ms = 0;
+        stepEl.textContent = `step 0/${sc.lines.length}`;
+        tokEl.textContent = '0 tok';
+        msEl.textContent = '0 ms';
+
+        await typeInto(taskText, sc.task, 28);
+        await sleep(350);
+
+        for (const [i, [kind, text]] of sc.lines.entries()) {
+          const li = document.createElement('li');
+          li.className = `agent__line agent__line--${CLASS[kind]} is-typing`;
+          const tag = document.createElement('span');
+          tag.className = 'agent__tag';
+          tag.textContent = TAG[kind];
+          const body = document.createElement('span');
+          body.className = 'agent__text';
+          li.append(tag, body);
+          agentLog.append(li);
+
+          await typeInto(body, text, kind === 'tool' ? 14 : 20);
+          li.classList.remove('is-typing');
+
+          tokens += 90 + Math.round(text.length * 3.1 + Math.random() * 60);
+          ms += kind === 'tool' ? 280 + Math.round(Math.random() * 420) : 90 + Math.round(Math.random() * 120);
+          stepEl.textContent = `step ${i + 1}/${sc.lines.length}`;
+          tokEl.textContent = `${fmt(tokens)} tok`;
+          msEl.textContent = `${fmt(ms)} ms`;
+          await sleep(kind === 'tool' ? 520 : 380);
+        }
+        await sleep(3200);
+        n++;
+      }
+    };
+    run();
+  }
+
   /* ---------- Year ---------- */
   const yr = $('#year');
   if (yr) yr.textContent = new Date().getFullYear();
