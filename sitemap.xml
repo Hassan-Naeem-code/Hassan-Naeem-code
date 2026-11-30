@@ -41,6 +41,15 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://hassan-naeem.com/projects/vitalens</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://hassan-naeem.com/assets/img/projects/vitalens-1280.webp</image:loc>
+    </image:image>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://hassan-naeem.com/projects/fresh-leads</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image>

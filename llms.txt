@@ -55,6 +55,7 @@
 
 ## Case studies
 
+- [VitaLens](https://hassan-naeem.com/projects/vitalens): webcam X-ray mirror, ~1,200 anatomy parts rigged to live tracking, plus a Claude health check.
 - [Fresh Leads](https://hassan-naeem.com/projects/fresh-leads): live lead-verification SaaS with an MCP connector.
 - [Neural-Engine](https://hassan-naeem.com/projects/neural-engine): neural network and autograd engine from scratch in Python.
 - [Browser Operating Agent](https://hassan-naeem.com/projects/browser-agent): Playwright agent that operates a canvas app from pixels.

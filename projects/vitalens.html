@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitaLens Case Study: Real-Time AR Anatomy | Hassan Naeem</title>
+    <meta name="description" content="How I built VitaLens: a webcam X-ray mirror that rigs ~1,200 anatomy parts to live MediaPipe tracking with three.js, plus a Claude-powered photo health check." />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/projects/vitalens" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/projects/vitalens" />
+    <meta property="og:title" content="VitaLens Case Study: Real-Time AR Anatomy | Hassan Naeem" />
+    <meta property="og:description" content="How I built VitaLens: a webcam X-ray mirror that rigs ~1,200 anatomy parts to live MediaPipe tracking with three.js, plus a Claude-powered photo health check." />
+    <meta property="og:image" content="https://hassan-naeem.com/assets/img/projects/vitalens-1280.webp" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VitaLens Case Study: Real-Time AR Anatomy | Hassan Naeem" />
+    <meta name="twitter:description" content="How I built VitaLens: a webcam X-ray mirror that rigs ~1,200 anatomy parts to live MediaPipe tracking with three.js, plus a Claude-powered photo health check." />
+    <meta name="twitter:image" content="https://hassan-naeem.com/assets/img/projects/vitalens-1280.webp" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261201b" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://hassan-naeem.com/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "VitaLens",
+          "item": "https://hassan-naeem.com/projects/vitalens"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "VitaLens",
+      "url": "https://hassan-naeem.com/vitalens",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "description": "A webcam X-ray mirror that rigs about 1,200 anatomy parts to live on-device tracking, with a Claude-powered photo health check.",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "image": "https://hassan-naeem.com/assets/img/projects/vitalens-1280.webp"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">VitaLens</li></ol></nav>
+      <h1>VitaLens: a live X-ray mirror in your browser</h1>
+      <p class="page__lead">Point a laptop or phone camera at yourself and see your <strong>skeleton, organs, brain, muscles and blood vessels</strong> move with you in real time. Tap any part for an AI explanation, or show the camera a rash or a sore throat for careful, structured AI guidance.</p>
+      <ul class="page__facts"><li><strong>~1,200</strong><span>rigged anatomy parts</span></li><li><strong>46</strong><span>bones solved per frame</span></li><li><strong>9</strong><span>languages</span></li><li><strong>18.5 → 3.5 MB</strong><span>anatomy download</span></li></ul>
+      <div class="project__stack"><span>Next.js 16</span><span>React 19</span><span>three.js</span><span>GLSL shaders</span><span>MediaPipe</span><span>Web Workers</span><span>Claude API</span><span>Upstash Redis</span></div>
+
+      <p><a href="https://hassan-naeem.com/vitalens" target="_blank" rel="noopener noreferrer">Open VitaLens<span class="sr-only"> (opens in new tab)</span></a> · <a href="https://hassan-naeem.com/vitalens/app?demo=1" target="_blank" rel="noopener noreferrer">Try the demo without a camera<span class="sr-only"> (opens in new tab)</span></a></p>
+
+      <h2>Two tools in one app</h2>
+      <div class="page__table"><table>
+        <thead><tr><th></th><th>X-ray mirror</th><th>AI health check</th></tr></thead>
+        <tbody>
+          <tr><td>You</td><td>Stand in front of the camera</td><td>Show the camera a rash, a red eye, a sore throat</td></tr>
+          <tr><td>You get</td><td>7 anatomy layers drawn on your body, following you live</td><td>What the AI sees, possible causes, home care, OTC options and an urgency level</td></tr>
+          <tr><td>Runs</td><td>Entirely on your device; video is never uploaded</td><td>One photo, only when you choose to send it</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>How the mirror works, frame by frame</h2>
+      <ol>
+        <li><strong>Track.</strong> MediaPipe finds 33 body points, 478 face points, 21 points per hand and a body outline. An adaptive schedule spends the time budget where it matters: the face while you face the camera, the hands while they’re raised.</li>
+        <li><strong>Smooth.</strong> A One-Euro filter keeps still poses steady and fast moves responsive.</li>
+        <li><strong>Solve the rig.</strong> Landmarks become 46 bone transforms. The jaw hinges at the real jaw joint, and at a laptop, where only your shoulders are visible, the pelvis is estimated from your posture.</li>
+        <li><strong>Draw.</strong> The GPU skins about 1,200 BodyParts3D parts onto the bones with custom X-ray shaders. The camera image inside your outline becomes an inverted X-ray film, and anatomy is clipped to your silhouette.</li>
+        <li><strong>Label.</strong> The most important visible structures get atlas-style callouts that never cover the controls.</li>
+      </ol>
+
+      <h2>The hard parts</h2>
+      <ul>
+        <li><strong>A perspective-correct head.</strong> The skull is solved for a real pinhole camera, so it stays on your face when you lean in close or turn sideways, instead of sliding off like a flat overlay.</li>
+        <li><strong>Fast on weak devices.</strong> Tracking runs in a background Web Worker with a main-thread fallback. The anatomy download is meshopt-compressed from 18.5 MB to 3.5 MB, repeat visits load from an offline cache, and a power saver steps in when the frame rate drops.</li>
+        <li><strong>An asset pipeline.</strong> Python (trimesh, numpy, scipy) simplifies, re-orients and rigs the raw BodyParts3D models into seven layers the browser can stream.</li>
+      </ul>
+
+      <h2>A careful AI health check</h2>
+      <p>The health check sends one photo, only on request, to Claude with a safety-focused system prompt, and gets back a <strong>schema-validated</strong> answer: what’s visible, possible causes with likelihood, home care, over-the-counter options (each with a caution) and when to see a doctor.</p>
+      <ul>
+        <li><strong>Five urgency levels</strong> with conservative thresholds for children, older adults, pregnancy and eyes. During follow-up questions, urgency and red flags can only go up, never down.</li>
+        <li><strong>Signed conversations.</strong> Follow-ups must carry a server signature of the conversation so far, so earlier AI replies can’t be forged by the client.</li>
+        <li><strong>Cost and abuse limits</strong> shared through Upstash Redis: per-person and global daily caps, a token ceiling per answer, and a fallback to a tenth of the budget if Redis is down.</li>
+        <li><strong>Guidance, not diagnosis.</strong> OTC options only, never prescription drugs, and a consent screen before first use.</li>
+      </ul>
+
+      <h2>More than a demo</h2>
+      <p>Posture and joint-angle readings (measured on the device, with no AI cost), a narrated anatomy tour and quiz in 9 languages, photo and 8-second clip sharing, a back-camera mode for X-raying someone else, on-device history to compare a rash over days, and a PDF report to share with a doctor.</p>
+
+      <h2>Privacy and security</h2>
+      <p>The camera feed never leaves the device. The API accepts same-origin JSON only, checks size and JPEG format, allowlists anatomy questions, and the app ships a Content Security Policy, HSTS and anti-framing headers.</p>
+
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://hassan-naeem.com/vitalens" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-external-link-alt"/></svg> Open VitaLens<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/projects/fresh-leads">Fresh Leads: verified local business leads (case study)</a></li><li><a href="/projects/neural-engine">Neural-Engine: a neural network from scratch in Python</a></li><li><a href="/projects/browser-agent">Browser Operating Agent: a pixel-reading Playwright agent</a></li><li><a href="/emotion-modeling">Emotion Modeling: affect estimation with calibrated uncertainty</a></li><li><a href="/services/ai-agent-development">AI agent & LLM development</a></li><li><a href="/services/react-native-app-development">React Native app development</a></li><li><a href="/services/nextjs-development">Next.js full-stack & SaaS development</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
