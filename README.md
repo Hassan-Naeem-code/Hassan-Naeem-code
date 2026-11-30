@@ -166,6 +166,7 @@ Merged work in projects from Meta, Espressif and Adafruit. Every hardware change
 | | [Fix partition schemes that silently fell back to the default table](https://github.com/espressif/arduino-esp32/pull/13178) on three boards | ✅ Merged |
 | **Adafruit · [CircuitPython](https://github.com/adafruit/circuitpython)** | [Add the Waveshare ESP32-S3-Touch-AMOLED-1.75 and 1.75C](https://github.com/adafruit/circuitpython/pull/11960) | ✅ Merged |
 | | [Download pages on circuitpython.org](https://github.com/adafruit/circuitpython-org/pull/1851) | ✅ Merged |
+| **Invertase · [React Native Firebase](https://github.com/invertase/react-native-firebase)** | [Firestore pipelines: send Bytes and VectorValue constants as bytes and vectors](https://github.com/invertase/react-native-firebase/pull/9531) on iOS, Android and web | 🔄 In review |
 | **Linux Foundation · [Zephyr RTOS](https://github.com/zephyrproject-rtos/zephyr)** | [Board support for the ESP32-S3-Touch-AMOLED-1.75C](https://github.com/zephyrproject-rtos/zephyr/pull/126860) | 🔄 In review |
 | **[PlatformIO](https://github.com/platformio/platform-espressif32)** | [Add the 1.75 and 1.75C boards](https://github.com/platformio/platform-espressif32/pull/1796) | 🔄 In review |
 
