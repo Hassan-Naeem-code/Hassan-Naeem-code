@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I added my ESP32 board to Arduino, CircuitPython, Zephyr and… | Hassan Naeem</title>
+    <meta name="description" content="My Waveshare ESP32-S3 AMOLED board wasn&#x27;t supported by Arduino, CircuitPython, Zephyr or PlatformIO, so I added it to all four. Each one caught a…" />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio" />
+    <meta property="og:title" content="I added my ESP32 board to Arduino, CircuitPython, Zephyr and… | Hassan Naeem" />
+    <meta property="og:description" content="My Waveshare ESP32-S3 AMOLED board wasn&#x27;t supported by Arduino, CircuitPython, Zephyr or PlatformIO, so I added it to all four. Each one caught a…" />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261201" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="I added my ESP32 board to Arduino, CircuitPython, Zephyr and… | Hassan Naeem" />
+    <meta name="twitter:description" content="My Waveshare ESP32-S3 AMOLED board wasn&#x27;t supported by Arduino, CircuitPython, Zephyr or PlatformIO, so I added it to all four. Each one caught a…" />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261201" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130b" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://hassan-naeem.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ESP32 board in 4 platforms",
+          "item": "https://hassan-naeem.com/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "I added my ESP32 board to Arduino, CircuitPython, Zephyr and PlatformIO. Each one found a different bug in my assumptions.",
+      "description": "My Waveshare ESP32-S3 AMOLED board wasn't supported by Arduino, CircuitPython, Zephyr or PlatformIO, so I added it to all four. Each one caught a…",
+      "datePublished": "2026-11-30T21:11:48Z",
+      "dateModified": "2026-11-30T21:11:48Z",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "mainEntityOfPage": "https://hassan-naeem.com/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio",
+      "url": "https://hassan-naeem.com/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio",
+      "keywords": [
+        "esp32",
+        "embedded",
+        "opensource",
+        "arduino"
+      ],
+      "sameAs": "https://dev.to/hassannaeem/i-added-my-esp32-board-to-arduino-circuitpython-zephyr-and-platformio-each-one-found-a-different-9cm"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing">Writing</a></li><li aria-current="page">ESP32 board in 4 platforms</li></ol></nav>
+      <h1>I added my ESP32 board to Arduino, CircuitPython, Zephyr and PlatformIO. Each one found a different bug in my assumptions.</h1>
+      <p class="page__lead">My Waveshare ESP32-S3 AMOLED board wasn’t supported by Arduino, CircuitPython, Zephyr or PlatformIO, so I added it to all four. Each one caught a different wrong assumption, from copied bugs to pins that weren’t really free.<br><span class="page__byline">By <a href="/">Hassan Naeem</a> · <time datetime="2026-11-30">November 30, 2026</time> · 5 min read</span></p>
+      
+      <div class="project__stack"><span>esp32</span><span>embedded</span><span>opensource</span><span>arduino</span></div>
+      <article class="page__article">
+<p>I build <strong>Ava</strong>, my desk gadget, on a <strong>Waveshare ESP32-S3-Touch-AMOLED-1.75C</strong>: a round 466x466 AMOLED, 32 MB of flash, 8 MB of octal PSRAM, a touch panel, a PMU, audio codecs and an IMU, all in a little metal puck.</p>
+<p>When I went to use it outside my own firmware, I found that <strong>none of the big embedded platforms supported it</strong>. No Arduino board entry, no CircuitPython build, no Zephyr board, no PlatformIO definition. Its siblings (the 1.8", the 2.06", the 2.41") were all there. Mine wasn't.</p>
+<p>So over two weeks I sent it to all four. Arduino and CircuitPython have merged it, Zephyr and PlatformIO are in review, and I found a few other bugs along the way. Every platform caught a different mistake in what I <em>thought</em> I knew about the board.</p>
+<h2>Arduino: "the pins are in the vendor's code" isn't enough</h2>
+<p>An Arduino board definition is mostly two things: a <code>boards.txt</code> entry (flash size, PSRAM type, partition menu) and a <code>pins_arduino.h</code>. I took the pins from Waveshare's ESP-IDF BSP and their Arduino examples, checked them against my board with a test sketch, and opened the PR.</p>
+<p>The first surprise was that <strong>the 1.75 and the 1.75C are not the same board</strong>. Same screen, same chip, but different wiring:</p>
+<div class="page__table"><table>
+<thead>
+<tr>
+<th></th>
+<th>1.75</th>
+<th>1.75C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCD reset</td>
+<td>GPIO39</td>
+<td>GPIO1</td>
+</tr>
+<tr>
+<td>Touch reset</td>
+<td>GPIO40</td>
+<td>GPIO2</td>
+</tr>
+<tr>
+<td>I2S MCLK</td>
+<td>GPIO42</td>
+<td>GPIO16</td>
+</tr>
+<tr>
+<td>microSD</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>Even Waveshare's own 1.75 example lists MCLK as both 16 and 42. So that's two variants, not one.</p>
+<p>The second surprise came from the automated reviewer. I'd built my entries by copying the closest existing board, and <strong>I copied its bugs too</strong>:</p>
+<ul>
+<li>The SD card macro was <code>BOARD_HAS_SD_SDMMC</code>. The SD_MMC library checks <code>BOARD_HAS_SDMMC</code>, so it silently ignored the SD pins.</li>
+<li>The "Max APP 32MB" option used <code>build.custom_partitions</code>. That only copies a CSV <strong>from the variant folder</strong>, and there wasn't one, so the build quietly used the default 4 MB table.</li>
+<li>My "unused" SPI pins weren't unused. I had called GPIO21 free, but on the schematic it's the <strong>IMU interrupt</strong> on the 1.75C, and on the 1.75 my chip-select pin was the <strong>SD card's chip select</strong>.</li>
+</ul>
+<p>That last one changed how I work. Vendor example code tells you what the vendor used. <strong>Only the schematic tells you what's actually connected.</strong> I downloaded both schematics and picked the SPI defaults from the test pads on the back of the 1.75C, and from the SD slot's SPI wiring on the 1.75, so that <code>SD.begin()</code> works out of the box there.</p>
+<h2>The bug I found by scanning 400 boards</h2>
+<p>The <code>custom_partitions</code> mistake bothered me, so I wrote a short script that checked every board in <code>boards.txt</code> for the same pattern: a menu option pointing <code>build.custom_partitions</code> at a CSV that only exists in <code>tools/partitions/</code>.</p>
+<p>It found <strong>six options on three other boards</strong>. I built each one and decoded the partition table baked into the firmware:</p>
+<div class="page__table"><table>
+<thead>
+<tr>
+<th>Board / option</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geekble Nano "Max APP"</td>
+<td>two 1.25 MB app slots</td>
+<td>one 3.9 MB app</td>
+</tr>
+<tr>
+<td>M5Stack CoreS3 "4 apps + factory"</td>
+<td>two 1.25 MB app slots</td>
+<td>4 x 3 MB + factory</td>
+</tr>
+<tr>
+<td>Waveshare S3-Zero "OTA no FS"</td>
+<td>two 1.25 MB app slots</td>
+<td>two 1.9 MB app slots</td>
+</tr>
+</tbody>
+</table></div>
+<p>The IDE showed the bigger maximum size the whole time, so a large sketch would <strong>compile fine and then fail to boot</strong>. The fix was one word per line, and it was approved in about 20 minutes. Bugs like this are a good thing to look for: you don't need the hardware to prove them, just the build output.</p>
+<h2>CircuitPython: red instead of green</h2>
+<p>CircuitPython drives QSPI panels with a generic bus and a per-board init sequence, so the display part was mostly the CO5300's start-up commands. The first test drew a green square on my board, and it came out <strong>red</strong>.</p>
+<p>White stayed white, though, and that was the clue. RGB565 green is <code>0x07E0</code>. If the two bytes go out in the wrong order, the panel reads <code>0xE007</code>: mostly red, no green. White (<code>0xFFFF</code>) is the same either way round. The CO5300 wants the high byte first, which is one flag on the display:</p>
+<pre><code class="language-c">false,        // reverse_pixels_in_byte
+true,         // reverse_bytes_in_word: the CO5300 takes RGB565 high byte first
+</code></pre>
+<p>CircuitPython also needs a <strong>unique USB PID per board</strong>. Waveshare had registered PIDs for the 1.75, but not for the 1.75C, so I requested one from Espressif's <code>usb-pids</code> registry. Halfway through, they switched from pull requests to an issue form. A day later, the 1.75C had <code>0x8413</code>.</p>
+<h2>Zephyr: the screen was black for an embarrassing reason</h2>
+<p>Zephyr already had a driver for the CO5300, so I expected the board files to be quick. The display sample ran with no errors, said "Display starts", and the screen stayed <strong>black</strong>.</p>
+<p>The driver's reset sequence looks like this:</p>
+<pre><code class="language-c">gpio_pin_set_dt(&amp;config-&gt;reset_gpios, 0);
+k_msleep(CO5300_DELAY_MS);
+gpio_pin_set_dt(&amp;config-&gt;reset_gpios, 1);   /* &quot;pull reset high&quot; */
+</code></pre>
+<p>It treats logical <code>1</code> as <strong>releasing</strong> reset. I'd declared the pin the "normal" way for a reset line, <code>GPIO_ACTIVE_LOW</code>, so logical 1 drove it <strong>low</strong>, and the driver's last step held the panel in reset forever. The existing Zephyr shield that uses this panel declares it <code>GPIO_ACTIVE_HIGH</code>. One flag, and the screen came up with the right colours.</p>
+<p>Then the reviewer asked for things I'd never have thought of, and two of them taught me something about my own board:</p>
+<ul>
+<li><strong>"Wire the IMU interrupt so the trigger sample works."</strong> I tried it, and it hung silently. On the QMI8658, <strong>data-ready only comes out on INT2</strong>, and this board only wires INT1. I declared the wiring, left trigger mode off, and explained why in the review, with the test results.</li>
+<li><strong>"Default to MCUboot."</strong> When I turned that on, the bootloader <strong>failed to link</strong>. My board's defconfig forced <code>CONFIG_REGULATOR=y</code> and <code>CONFIG_INPUT=y</code> (copied from a template), which pulled the I2C driver into MCUboot, and MCUboot has no threads for it. Removing two lines fixed it.</li>
+</ul>
+<p>That PR is still in review, now on its second round.</p>
+<h2>What I'd tell someone doing this for their own board</h2>
+<ul>
+<li><strong>Read the schematic, not just the vendor's examples.</strong> Examples show what one program used. The schematic shows what's really wired.</li>
+<li><strong>Don't trust what you copied.</strong> Twice, the board I based mine on had the bug the reviewer found.</li>
+<li><strong>Test on the hardware, and say what you didn't test.</strong> I only own the 1.75C. Every PR said the plain 1.75 was build-tested only, and reviewers took that well.</li>
+<li><strong>Automated reviewers are worth reading carefully.</strong> Cursor's Bugbot found three real bugs in my first Arduino PR that I had called "clean".</li>
+<li><strong>Look for the pattern, not just the instance.</strong> One copied bug led to a scan, and the scan led to a fix for three other boards.</li>
+</ul>
+<p>All four PRs are linked from my GitHub profile. If you have an ESP32 board that's missing from one of these platforms, the board files are a very approachable first contribution. The maintainers were quick, specific and kind.</p>
+      </article>
+      <p class="page__crosspost">Also published on <a href="https://dev.to/hassannaeem/i-added-my-esp32-board-to-arduino-circuitpython-zephyr-and-platformio-each-one-found-a-different-9cm" target="_blank" rel="noopener noreferrer">dev.to<span class="sr-only"> (opens in new tab)</span></a>, where you can leave a comment.</p>
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/m-hassan-naeem" target="_blank" rel="me noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-linkedin"/></svg> Message on LinkedIn<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/writing/esp32-psram-task-stack-flash-crash">My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task's stack lived.</a></li><li><a href="/writing/crawler-false-website-down-retries">My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.</a></li><li><a href="/writing/react-native-token-refresh-race-condition">The token refresh bug that kept logging our users out, and took me 3+ weeks to solve</a></li><li><a href="/writing/browser-agent-plays-game-by-reading-pixels">I built a browser agent that plays a game by looking at pixels</a></li><li><a href="/writing">All writing</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -53,6 +53,7 @@
 
 ## Writing
 
+- [I added my ESP32 board to Arduino, CircuitPython, Zephyr and PlatformIO](https://hassan-naeem.com/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio) (Nov 2026)
 - [My ESP32 gadget crashed every time it refreshed a token](https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash) (Nov 2026)
 - [My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.](https://hassan-naeem.com/writing/crawler-false-website-down-retries) (Oct 2026)
 - [The token refresh bug that kept logging our users out](https://hassan-naeem.com/writing/react-native-token-refresh-race-condition) (Oct 2026)

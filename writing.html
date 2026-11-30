@@ -15,12 +15,12 @@
     <meta property="og:url" content="https://hassan-naeem.com/writing" />
     <meta property="og:title" content="Writing: Engineering Write-ups and Bug Hunts | Hassan Naeem" />
     <meta property="og:description" content="Engineering write-ups by Hassan Naeem: real bugs and how they were fixed, across AI agents, React Native, Node.js crawlers and embedded ESP32 firmware." />
-    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261201" />
     <meta property="og:site_name" content="Hassan Naeem Portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Writing: Engineering Write-ups and Bug Hunts | Hassan Naeem" />
     <meta name="twitter:description" content="Engineering write-ups by Hassan Naeem: real bugs and how they were fixed, across AI agents, React Native, Node.js crawlers and embedded ESP32 firmware." />
-    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261201" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
     <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
@@ -66,6 +66,12 @@
         "url": "https://hassan-naeem.com/"
       },
       "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "I added my ESP32 board to Arduino, CircuitPython, Zephyr and PlatformIO. Each one found a different bug in my assumptions.",
+          "url": "https://hassan-naeem.com/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio",
+          "datePublished": "2026-11-30"
+        },
         {
           "@type": "BlogPosting",
           "headline": "My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task's stack lived.",
@@ -117,6 +123,11 @@
       <p class="page__lead">Write-ups about real problems I’ve hit in production and how I solved them, across AI agents, mobile apps, crawlers and embedded firmware.</p>
       
       <div class="project__stack"></div>
+        <article class="writing__item">
+          <p class="page__byline"><time datetime="2026-11-30">November 30, 2026</time> · 5 min read</p>
+          <h2><a href="/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio">I added my ESP32 board to Arduino, CircuitPython, Zephyr and PlatformIO. Each one found a different bug in my assumptions.</a></h2>
+          <p>My Waveshare ESP32-S3 AMOLED board wasn’t supported by Arduino, CircuitPython, Zephyr or PlatformIO, so I added it to all four. Each one caught a different wrong assumption, from copied bugs to pins that weren’t really free.</p>
+        </article>
         <article class="writing__item">
           <p class="page__byline"><time datetime="2026-11-16">November 16, 2026</time> · 5 min read</p>
           <h2><a href="/writing/esp32-psram-task-stack-flash-crash">My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task&#x27;s stack lived.</a></h2>
