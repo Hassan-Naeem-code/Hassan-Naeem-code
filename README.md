@@ -300,6 +300,7 @@ Per-asset LightGBM models forecasting 1–10 step horizons at 15-minute resoluti
 
 **📝 Latest articles on [dev.to](https://dev.to/hassannaeem)**
 
+- 🧩 **[I added my ESP32 board to Arduino, CircuitPython, Zephyr and PlatformIO](https://dev.to/hassannaeem/i-added-my-esp32-board-to-arduino-circuitpython-zephyr-and-platformio-each-one-found-a-different-9cm)** — each one found a different bug in my assumptions
 - 🔌 **[My ESP32 gadget crashed every time it refreshed a token](https://dev.to/hassannaeem/my-esp32-gadget-crashed-every-time-it-refreshed-a-token-the-bug-was-in-where-the-tasks-stack-5cp9)** — a task stack in PSRAM, a flash write, and a disabled cache
 - 🕸️ **[My crawler said 1 in 7 websites were down. They weren't.](https://dev.to/hassannaeem/my-crawler-said-1-in-7-websites-were-down-they-werent-and-retrying-made-it-worse-2hf0)** — why retries recovered zero blocked sites, and what actually worked
 - 🔑 **[The token refresh bug that kept logging our users out](https://dev.to/hassannaeem/the-token-refresh-bug-that-kept-logging-our-users-out-and-took-me-3-weeks-to-solve-gm)** — racing parallel refreshes, fixed with a single-flight queue
