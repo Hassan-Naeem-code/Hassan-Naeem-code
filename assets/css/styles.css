@@ -1689,3 +1689,49 @@ button {
   .bg-gradient::before, .bg-gradient::after,
   .agent::before, .agent__live i, .agent__line { animation: none; }
 }
+
+/* ---------- Open source ---------- */
+.oss__intro {
+  max-width: 760px;
+  color: var(--fg-dim);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+.oss__intro a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.oss h3 a:hover { color: var(--accent-2); }
+.oss__prs { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.oss__prs li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+.oss__prs li:last-child { border-bottom: 0; padding-bottom: 0; }
+.oss__prs a { color: var(--fg-dim); }
+.oss__prs a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.oss__status {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.oss__status--merged { color: #c4b5fd; background: rgba(163, 113, 247, 0.16); border: 1px solid rgba(163, 113, 247, 0.4); }
+.oss__status--review { color: #fcd34d; background: rgba(252, 211, 77, 0.1); border: 1px solid rgba(252, 211, 77, 0.35); }
+
+/* Ten nav links: keep them on one line between the phone menu (≤900px) and wide screens */
+.nav__link { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1240px) {
+  .nav__container { gap: 1rem; }
+  .nav__menu { gap: 1.1rem; }
+  .nav__link { font-size: 0.86rem; }
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  .nav__menu { gap: 0.8rem; }
+  .nav__link { font-size: 0.8rem; }
+  .nav__actions .btn--sm { padding: 0.5rem 0.8rem; }
+}

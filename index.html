@@ -101,7 +101,7 @@
     />
 
     <!-- Styles (bump ?v= when the file changes; assets are cached as immutable) -->
-    <link rel="stylesheet" href="./assets/css/styles.css?v=20261201" />
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261201b" />
 
     <!-- Structured data: Person schema (Google rich results) -->
     <script type="application/ld+json">
@@ -111,7 +111,7 @@
   "@id": "https://hassan-naeem.com/",
   "url": "https://hassan-naeem.com/",
   "name": "Hassan Naeem — AI Engineer",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-01",
   "mainEntity": {
     "@type": "Person",
     "name": "Hassan Naeem",
@@ -237,6 +237,7 @@
           <li><a href="#skills" class="nav__link">Skills</a></li>
           <li><a href="#experience" class="nav__link">Experience</a></li>
           <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#open-source" class="nav__link">Open source</a></li>
           <li><a href="#services" class="nav__link">Services</a></li>
           <li><a href="#writing" class="nav__link">Writing</a></li>
           <li><a href="#education" class="nav__link">Education</a></li>
@@ -1373,11 +1374,156 @@
         </div>
       </section>
 
+      <!-- ============ OPEN SOURCE ============ -->
+      <section class="section" id="open-source">
+        <div class="container">
+          <div class="section__head" data-reveal>
+            <span class="section__num">05</span>
+            <h2 class="section__title">Open source</h2>
+            <div class="section__line"></div>
+          </div>
+
+          <p class="oss__intro" data-reveal>
+            <strong>10 merged pull requests</strong> in projects from
+            <strong>Meta</strong>, <strong>Espressif</strong> and
+            <strong>Adafruit</strong>, with 3 more in review. Every hardware
+            change was tested on a real board before I sent it.
+            <a href="/writing/esp32-board-support-arduino-circuitpython-zephyr-platformio">What I learned adding one board to four platforms</a>.
+          </p>
+
+          <div class="projects__grid">
+            <article class="project oss" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-processor" />
+                </svg>
+                <span class="project__badge">Meta</span>
+              </div>
+              <h3><a href="https://github.com/facebookincubator/muse-gadget-sdk" target="_blank" rel="noopener noreferrer">Muse Gadget SDK<span class="sr-only"> on GitHub (opens in new tab)</span></a></h3>
+              <ul class="oss__prs">
+                <li>
+                  <a href="https://github.com/facebookincubator/muse-gadget-sdk/pull/510" target="_blank" rel="noopener noreferrer">Show a typed turn’s reply one message at a time<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+                <li>
+                  <a href="https://github.com/facebookincubator/muse-gadget-sdk/pull/454" target="_blank" rel="noopener noreferrer">Show Markdown replies as plain text on device screens<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+                <li>
+                  <a href="https://github.com/facebookincubator/muse-gadget-sdk/pull/445" target="_blank" rel="noopener noreferrer">Put setup stacks and static buffers in PSRAM<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+                <li>
+                  <a href="https://github.com/facebookincubator/muse-gadget-sdk/pull/417" target="_blank" rel="noopener noreferrer">Build the host tests on macOS<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+                <li>
+                  <a href="https://github.com/facebookincubator/muse-gadget-sdk/pull/416" target="_blank" rel="noopener noreferrer">Open audio before the boot animation’s pause<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="project oss" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-brackets-curly" />
+                </svg>
+                <span class="project__badge">Espressif</span>
+              </div>
+              <h3><a href="https://github.com/espressif/arduino-esp32" target="_blank" rel="noopener noreferrer">Arduino core for ESP32<span class="sr-only"> on GitHub (opens in new tab)</span></a></h3>
+              <ul class="oss__prs">
+                <li>
+                  <a href="https://github.com/espressif/arduino-esp32/pull/13145" target="_blank" rel="noopener noreferrer">Add the Waveshare ESP32-S3-Touch-AMOLED-1.75 and 1.75C boards<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+                <li>
+                  <a href="https://github.com/espressif/arduino-esp32/pull/13149" target="_blank" rel="noopener noreferrer">Fix the AMOLED 2.06’s SD, SPI and 32 MB partition settings<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+                <li>
+                  <a href="https://github.com/espressif/arduino-esp32/pull/13178" target="_blank" rel="noopener noreferrer">Fix partition schemes that silently fell back to the default table<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="project oss" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-cube" />
+                </svg>
+                <span class="project__badge">Adafruit</span>
+              </div>
+              <h3><a href="https://github.com/adafruit/circuitpython" target="_blank" rel="noopener noreferrer">CircuitPython<span class="sr-only"> on GitHub (opens in new tab)</span></a></h3>
+              <ul class="oss__prs">
+                <li>
+                  <a href="https://github.com/adafruit/circuitpython/pull/11960" target="_blank" rel="noopener noreferrer">Add the Waveshare ESP32-S3-Touch-AMOLED-1.75 and 1.75C<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+                <li>
+                  <a href="https://github.com/adafruit/circuitpython-org/pull/1851" target="_blank" rel="noopener noreferrer">Board download pages on circuitpython.org<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--merged">Merged</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="project oss" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-server-network" />
+                </svg>
+                <span class="project__badge">Linux Foundation</span>
+              </div>
+              <h3><a href="https://github.com/zephyrproject-rtos/zephyr" target="_blank" rel="noopener noreferrer">Zephyr RTOS<span class="sr-only"> on GitHub (opens in new tab)</span></a></h3>
+              <ul class="oss__prs">
+                <li>
+                  <a href="https://github.com/zephyrproject-rtos/zephyr/pull/126860" target="_blank" rel="noopener noreferrer">Board support for the ESP32-S3-Touch-AMOLED-1.75C<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--review">In review</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="project oss" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-setting" />
+                </svg>
+                <span class="project__badge">PlatformIO</span>
+              </div>
+              <h3><a href="https://github.com/platformio/platform-espressif32" target="_blank" rel="noopener noreferrer">Espressif 32 platform<span class="sr-only"> on GitHub (opens in new tab)</span></a></h3>
+              <ul class="oss__prs">
+                <li>
+                  <a href="https://github.com/platformio/platform-espressif32/pull/1796" target="_blank" rel="noopener noreferrer">Add the 1.75 and 1.75C boards<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--review">In review</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="project oss" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-database" />
+                </svg>
+                <span class="project__badge">Invertase</span>
+              </div>
+              <h3><a href="https://github.com/invertase/react-native-firebase" target="_blank" rel="noopener noreferrer">React Native Firebase<span class="sr-only"> on GitHub (opens in new tab)</span></a></h3>
+              <ul class="oss__prs">
+                <li>
+                  <a href="https://github.com/invertase/react-native-firebase/pull/9531" target="_blank" rel="noopener noreferrer">Firestore pipelines: send Bytes and VectorValue constants correctly on iOS, Android and web<span class="sr-only"> (pull request, opens in new tab)</span></a>
+                  <span class="oss__status oss__status--review">In review</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ SERVICES ============ -->
       <section class="section" id="services">
         <div class="container">
           <div class="section__head" data-reveal>
-            <span class="section__num">05</span>
+            <span class="section__num">06</span>
             <h2 class="section__title">Services</h2>
             <div class="section__line"></div>
           </div>
@@ -1426,7 +1572,7 @@
       <section class="section" id="writing">
         <div class="container">
           <div class="section__head" data-reveal>
-            <span class="section__num">06</span>
+            <span class="section__num">07</span>
             <h2 class="section__title">Writing &amp; open source</h2>
             <div class="section__line"></div>
           </div>
@@ -1796,7 +1942,7 @@
       <section class="section" id="education">
         <div class="container">
           <div class="section__head" data-reveal>
-            <span class="section__num">07</span>
+            <span class="section__num">08</span>
             <h2 class="section__title">Education</h2>
             <div class="section__line"></div>
           </div>
@@ -1845,7 +1991,7 @@
       <section class="section contact" id="contact">
         <div class="container">
           <div class="contact__card" data-reveal>
-            <span class="section__num">08</span>
+            <span class="section__num">09</span>
             <h2 class="contact__title">
               Let's build <span class="gradient-text">something together</span>
             </h2>

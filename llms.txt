@@ -39,6 +39,14 @@
 - [AI Body Measurement](https://github.com/Hassan-Naeem-code/Body-Measurement): body measurements from one photo with MediaPipe for e-commerce sizing.
 - [CodeLikeBasics](https://code-like-basics.vercel.app): gamified learning platform for 43+ programming languages.
 
+## Open source
+
+10 merged pull requests in projects from Meta, Espressif and Adafruit (3 more in review):
+- Meta · Muse Gadget SDK: 5 merged PRs (streamed replies, Markdown-to-plain-text on device screens, PSRAM buffers, macOS host tests, audio start-up order). https://github.com/facebookincubator/muse-gadget-sdk
+- Espressif · Arduino core for ESP32: 3 merged PRs (Waveshare AMOLED 1.75/1.75C board support, AMOLED 2.06 fixes, partition-scheme fix on three boards). https://github.com/espressif/arduino-esp32
+- Adafruit · CircuitPython: board support for the Waveshare AMOLED 1.75/1.75C, plus download pages on circuitpython.org (both merged).
+- In review: Zephyr RTOS board support, PlatformIO board definitions, React Native Firebase Firestore pipelines fix.
+
 ## Services
 
 - [AI agent & LLM development](https://hassan-naeem.com/services/ai-agent-development): tool-calling and multi-agent systems, RAG, MCP connectors, voice agents.
