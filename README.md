@@ -165,7 +165,7 @@ Merged work in projects from Meta, Espressif and Adafruit. Every hardware change
 | | [Fix the AMOLED 2.06's SD, SPI and 32 MB partition settings](https://github.com/espressif/arduino-esp32/pull/13149) | ✅ Merged |
 | | [Fix partition schemes that silently fell back to the default table](https://github.com/espressif/arduino-esp32/pull/13178) on three boards | ✅ Merged |
 | **Adafruit · [CircuitPython](https://github.com/adafruit/circuitpython)** | [Add the Waveshare ESP32-S3-Touch-AMOLED-1.75 and 1.75C](https://github.com/adafruit/circuitpython/pull/11960) | ✅ Merged |
-| | [Download pages on circuitpython.org](https://github.com/adafruit/circuitpython-org/pull/1851) | 🔄 In review |
+| | [Download pages on circuitpython.org](https://github.com/adafruit/circuitpython-org/pull/1851) | ✅ Merged |
 | **Linux Foundation · [Zephyr RTOS](https://github.com/zephyrproject-rtos/zephyr)** | [Board support for the ESP32-S3-Touch-AMOLED-1.75C](https://github.com/zephyrproject-rtos/zephyr/pull/126860) | 🔄 In review |
 | **[PlatformIO](https://github.com/platformio/platform-espressif32)** | [Add the 1.75 and 1.75C boards](https://github.com/platformio/platform-espressif32/pull/1796) | 🔄 In review |
 
