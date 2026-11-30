@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The token refresh bug that kept logging our users out, and took me… | Hassan Naeem</title>
+    <meta name="description" content="Users with a valid seven-hour refresh token kept getting logged out. The cause was parallel 401s racing to refresh the token at once, and the fix was a…" />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/writing/react-native-token-refresh-race-condition" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/writing/react-native-token-refresh-race-condition" />
+    <meta property="og:title" content="The token refresh bug that kept logging our users out, and took me… | Hassan Naeem" />
+    <meta property="og:description" content="Users with a valid seven-hour refresh token kept getting logged out. The cause was parallel 401s racing to refresh the token at once, and the fix was a…" />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The token refresh bug that kept logging our users out, and took me… | Hassan Naeem" />
+    <meta name="twitter:description" content="Users with a valid seven-hour refresh token kept getting logged out. The cause was parallel 401s racing to refresh the token at once, and the fix was a…" />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130b" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://hassan-naeem.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Token refresh race condition",
+          "item": "https://hassan-naeem.com/writing/react-native-token-refresh-race-condition"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "The token refresh bug that kept logging our users out, and took me 3+ weeks to solve",
+      "description": "Users with a valid seven-hour refresh token kept getting logged out. The cause was parallel 401s racing to refresh the token at once, and the fix was a…",
+      "datePublished": "2026-10-07T00:36:35Z",
+      "dateModified": "2026-10-07T00:36:35Z",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "mainEntityOfPage": "https://hassan-naeem.com/writing/react-native-token-refresh-race-condition",
+      "url": "https://hassan-naeem.com/writing/react-native-token-refresh-race-condition",
+      "keywords": [
+        "javascript",
+        "reactnative",
+        "webdev",
+        "debugging"
+      ],
+      "sameAs": "https://dev.to/hassannaeem/the-token-refresh-bug-that-kept-logging-our-users-out-and-took-me-3-weeks-to-solve-gm"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing">Writing</a></li><li aria-current="page">Token refresh race condition</li></ol></nav>
+      <h1>The token refresh bug that kept logging our users out, and took me 3+ weeks to solve</h1>
+      <p class="page__lead">Users with a valid seven-hour refresh token kept getting logged out. The cause was parallel 401s racing to refresh the token at once, and the fix was a single in-flight refresh with a request queue.<br><span class="page__byline">By <a href="/">Hassan Naeem</a> · <time datetime="2026-10-07">October 7, 2026</time> · 4 min read</span></p>
+      
+      <div class="project__stack"><span>javascript</span><span>reactnative</span><span>webdev</span><span>debugging</span></div>
+      <article class="page__article">
+<p>While I was working with a company on their mobile app, we ran into a bug that sounded impossible:</p>
+<blockquote>
+<p>Users were getting logged out, even though their refresh token was valid for <strong>seven hours</strong>.</p>
+</blockquote>
+<p>No crash, no obvious error. People just got sent back to the login screen. I spent <strong>more than three weeks</strong> researching and debugging it. I went through the frontend and backend code over and over, read everything I could find about token refresh flows, and tested theory after theory until I found the actual cause and a fix that worked.</p>
+<h2>The symptom</h2>
+<ul>
+<li>Access token expires, which is expected.</li>
+<li>Refresh token is still valid for hours.</li>
+<li>The user gets kicked to the login screen anyway, and only sometimes. That's the worst kind of bug.</li>
+</ul>
+<p>"Sometimes" is the clue. When a bug depends on timing, look for a race condition.</p>
+<h2>The root cause: everyone refreshes at once</h2>
+<p>Think about what a typical screen does when it opens. It fires several API calls in parallel: profile, notifications, feed, settings.</p>
+<p>If the access token has just expired, <strong>all of them fail with <code>401</code> at the same time</strong>. A naive interceptor handles each failure independently:</p>
+<pre><code class="language-plaintext">GET /profile        → 401 → POST /auth/refresh ┐
+GET /notifications  → 401 → POST /auth/refresh ├─ 4 refreshes racing each other
+GET /feed           → 401 → POST /auth/refresh │
+GET /settings       → 401 → POST /auth/refresh ┘
+</code></pre>
+<p>Each request tries to refresh the token on its own. Those refresh calls conflict with each other. With refresh-token rotation, for example, the first refresh invalidates the old refresh token, and every other call is now holding a dead one. One of them fails, the error handler treats it as a failed refresh, and the app logs the user out.</p>
+<p>The token was never really invalid. The app just tried to refresh it four times at once.</p>
+<h2>The fix: one refresh, everyone else waits in a queue</h2>
+<p>Here's how I solved it:</p>
+<ol>
+<li>Notice that parallel requests are each triggering their own token refresh.</li>
+<li>Build a <strong>queue</strong> on the frontend to hold incoming requests while a refresh is in progress.</li>
+<li>Let <strong>only one</strong> request trigger the actual refresh call.</li>
+<li>Make all other requests <strong>wait in the queue</strong> until that refresh completes.</li>
+<li>Once the new token arrives, <strong>update storage</strong> and <strong>release all queued requests</strong> with the new token.</li>
+</ol>
+<pre><code class="language-plaintext">GET /profile        → 401 → POST /auth/refresh ──────┐
+GET /notifications  → 401 → wait in queue ⏳          │
+GET /feed           → 401 → wait in queue ⏳          │
+GET /settings       → 401 → wait in queue ⏳          │
+                                                      ▼
+                         new token saved → retry all 4 requests ✅
+</code></pre>
+<h2>The code</h2>
+<p>Here it is as an Axios interceptor. It works the same in React Native and on the web.</p>
+<pre><code class="language-ts">import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import { tokenStore } from './tokenStore'; // wraps SecureStore / AsyncStorage / localStorage
+import { logout } from './auth';
+
+const API_URL = 'https://api.example.com';
+export const api = axios.create({ baseURL: API_URL });
+
+let isRefreshing = false;
+let queue: Array&lt;{
+  resolve: (token: string) =&gt; void;
+  reject: (error: unknown) =&gt; void;
+}&gt; = [];
+
+// Release every waiting request, either with the new token or with the error.
+function flushQueue(error: unknown, token: string | null) {
+  queue.forEach(({ resolve, reject }) =&gt; (error ? reject(error) : resolve(token!)));
+  queue = [];
+}
+
+// Attach the current access token to every request.
+api.interceptors.request.use(async (config) =&gt; {
+  const token = await tokenStore.getAccessToken();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) =&gt; response,
+  async (error: AxiosError) =&gt; {
+    const original = error.config as InternalAxiosRequestConfig &amp; { _retry?: boolean };
+
+    // Only handle 401s, and only retry a request once.
+    if (error.response?.status !== 401 || !original || original._retry) {
+      return Promise.reject(error);
+    }
+    original._retry = true;
+
+    // This request went out with an old token, and another request has already
+    // refreshed since. Nothing to refresh: just retry with the token we have now.
+    const sent = String(original.headers.Authorization ?? '').replace('Bearer ', '');
+    const current = await tokenStore.getAccessToken();
+    if (!isRefreshing &amp;&amp; current &amp;&amp; current !== sent) {
+      original.headers.Authorization = `Bearer ${current}`;
+      return api(original);
+    }
+
+    // A refresh is already running: wait in the queue, then retry.
+    if (isRefreshing) {
+      const token = await new Promise&lt;string&gt;((resolve, reject) =&gt; {
+        queue.push({ resolve, reject });
+      });
+      original.headers.Authorization = `Bearer ${token}`;
+      return api(original);
+    }
+
+    // This request is the one that refreshes.
+    isRefreshing = true;
+    try {
+      const refreshToken = await tokenStore.getRefreshToken();
+      // Use bare axios, not `api`, so the refresh call doesn't loop through this interceptor.
+      const { data } = await axios.post(`${API_URL}/auth/refresh`, { refreshToken });
+
+      await tokenStore.save(data.accessToken, data.refreshToken);
+      flushQueue(null, data.accessToken);
+
+      original.headers.Authorization = `Bearer ${data.accessToken}`;
+      return api(original);
+    } catch (refreshError) {
+      // The refresh really failed, so logging out is now the right call.
+      flushQueue(refreshError, null);
+      await logout();
+      return Promise.reject(refreshError);
+    } finally {
+      isRefreshing = false;
+    }
+  }
+);
+</code></pre>
+<p>Things worth noticing:</p>
+<ul>
+<li><strong><code>isRefreshing</code> is the lock.</strong> Only the first <code>401</code> starts a refresh. Every later one gets parked in <code>queue</code>.</li>
+<li><strong>The queue holds promises, not requests.</strong> Each waiting request is a pending promise that resolves with the new token, then retries itself.</li>
+<li><strong>The refresh call uses bare <code>axios</code>.</strong> If it went through <code>api</code>, a <code>401</code> from the refresh endpoint would trigger another refresh, and you'd have an infinite loop.</li>
+<li><strong>A late <code>401</code> doesn't start a second refresh.</strong> A slow request sent with the old token can fail <em>after</em> the refresh has already finished. By then <code>isRefreshing</code> is false again, so without the <code>current !== sent</code> check it would refresh a second time, and with rotation that second refresh can fail and log the user out. The bug comes back through the side door.</li>
+<li><strong><code>_retry</code> stops retry loops.</strong> A request that still gets a <code>401</code> <em>after</em> a fresh token is a real auth failure, not a race.</li>
+<li><strong>Logout only happens when the refresh itself fails.</strong> That's the whole point: a single expired access token should never log anyone out.</li>
+</ul>
+<h2>How I learned this</h2>
+<p>I didn't learn this from a course or a tutorial. It came from spending real time on a real product, debugging a painful production issue, and refusing to give up until I understood exactly what was happening under the hood.</p>
+<p>Three weeks felt like a long time to spend on one bug. But I came out of it understanding auth flows, interceptors, and race conditions far better than any tutorial could have taught me. Ever since, it's the first thing I check when an app logs users out for no clear reason.</p>
+<p><strong>Go deep on the "why" behind your bugs.</strong> The fix is useful once. Understanding it keeps paying off.</p>
+<hr />
+<p><em>Have you hit this bug in your own app? Or a different auth race condition? Tell me in the comments.</em></p>
+      </article>
+      <p class="page__crosspost">Also published on <a href="https://dev.to/hassannaeem/the-token-refresh-bug-that-kept-logging-our-users-out-and-took-me-3-weeks-to-solve-gm" target="_blank" rel="noopener noreferrer">dev.to<span class="sr-only"> (opens in new tab)</span></a>, where you can leave a comment.</p>
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/m-hassan-naeem" target="_blank" rel="me noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-linkedin"/></svg> Message on LinkedIn<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/services/react-native-app-development">React Native app development</a></li><li><a href="/writing/esp32-psram-task-stack-flash-crash">My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task's stack lived.</a></li><li><a href="/writing/crawler-false-website-down-retries">My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.</a></li><li><a href="/writing/browser-agent-plays-game-by-reading-pixels">I built a browser agent that plays a game by looking at pixels</a></li><li><a href="/writing">All writing</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

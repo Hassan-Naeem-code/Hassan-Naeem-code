@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I built a browser agent that plays a game by looking at pixels | Hassan Naeem</title>
+    <meta name="description" content="A Python Playwright agent that plays a canvas game with nothing but a mouse and a screen: nested iframes, page-global coordinates, humanlike drags and a…" />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels" />
+    <meta property="og:title" content="I built a browser agent that plays a game by looking at pixels | Hassan Naeem" />
+    <meta property="og:description" content="A Python Playwright agent that plays a canvas game with nothing but a mouse and a screen: nested iframes, page-global coordinates, humanlike drags and a…" />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="I built a browser agent that plays a game by looking at pixels | Hassan Naeem" />
+    <meta name="twitter:description" content="A Python Playwright agent that plays a canvas game with nothing but a mouse and a screen: nested iframes, page-global coordinates, humanlike drags and a…" />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130b" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://hassan-naeem.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Browser agent reads pixels",
+          "item": "https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "I built a browser agent that plays a game by looking at pixels",
+      "description": "A Python Playwright agent that plays a canvas game with nothing but a mouse and a screen: nested iframes, page-global coordinates, humanlike drags and a…",
+      "datePublished": "2026-04-21T15:53:03Z",
+      "dateModified": "2026-04-21T15:53:03Z",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "mainEntityOfPage": "https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels",
+      "url": "https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels",
+      "keywords": [
+        "python",
+        "ai",
+        "playwright",
+        "automation"
+      ],
+      "sameAs": "https://dev.to/hassannaeem/i-built-a-browser-agent-that-plays-a-game-by-looking-at-pixels-3l86"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing">Writing</a></li><li aria-current="page">Browser agent reads pixels</li></ol></nav>
+      <h1>I built a browser agent that plays a game by looking at pixels</h1>
+      <p class="page__lead">A Python Playwright agent that plays a canvas game with nothing but a mouse and a screen: nested iframes, page-global coordinates, humanlike drags and a board read from pixels.<br><span class="page__byline">By <a href="/">Hassan Naeem</a> · <time datetime="2026-04-21">April 21, 2026</time> · 4 min read</span></p>
+      
+      <div class="project__stack"><span>python</span><span>ai</span><span>playwright</span><span>automation</span></div>
+      <article class="page__article">
+<p>A lot of "AI agents" are just an LLM with a REST API stitched to it. I wanted to build something where the agent can't cheat, no DOM shortcuts, no hidden game state. Just a browser, a screen, and a mouse.</p>
+<p>So I built a small agent that plays <strong>Block Champ</strong> on CrazyGames.</p>
+<p>Repo: https://github.com/Hassan-Naeem-code/Browser-Operating-Agent</p>
+<p>Here's what was interesting about it, and the techniques all transfer to any canvas-based web app (whiteboards, in-browser IDEs, design tools, games).</p>
+<h2>The problem with "browser agents."</h2>
+<p>Most browser automation tutorials assume the app cooperates: meaningful HTML, readable labels, queryable buttons. Games don't. The whole board lives inside a <code>&lt;canvas&gt;</code> element, which from the DOM's point of view is just a black box.</p>
+<p>On top of that, this game lives inside <strong>nested iframes</strong>, a CrazyGames wrapper frame, and inside it, the actual game frame. So the agent needs to:</p>
+<ol>
+<li>Land on the page</li>
+<li>Find the outer iframe</li>
+<li>Switch context into it</li>
+<li>Find the <em>inner</em> iframe</li>
+<li>Switch context again</li>
+<li>Find the canvas</li>
+<li>Figure out its absolute position on the screen</li>
+<li>Drag the mouse in global coordinates that map back to the canvas</li>
+</ol>
+<p>Every step is a place where a naive script breaks.</p>
+<h2>Step 1 — Traversing nested iframes</h2>
+<p>Playwright's <code>content_frame()</code> is the key. You query for the iframe element as usual, then ask Playwright to give you the frame's context so you can query inside it:</p>
+<pre><code class="language-python">await page.wait_for_selector('iframe#game-iframe', timeout=15000)
+iframe_element = await page.query_selector('iframe#game-iframe')
+iframe = await iframe_element.content_frame()
+
+# And again, one level deeper
+nested_iframe_element = await iframe.query_selector(
+    'iframe[src*=&quot;block-champ/2/index.html&quot;]'
+)
+nested_game_frame = await nested_iframe_element.content_frame()
+</code></pre>
+<p>Small gotcha: you have to <code>wait_for_timeout</code> between switches. IFrames load asynchronously, and if you query too early, you get <code>None</code> back with no obvious error.</p>
+<h2>Step 2 — Canvas positioning</h2>
+<p>Once you've got the canvas, <code>bounding_box()</code> gives you its position <em>inside</em> its frame. But the mouse API operates on the <em>page's</em> global coordinates. So you have to add them:</p>
+<pre><code class="language-python">canvas_box = await canvas.bounding_box()
+iframe_box = await nested_iframe_element.bounding_box()
+
+global_x = iframe_box['x'] + canvas_box['x'] + canvas_box['width'] / 2
+global_y = iframe_box['y'] + canvas_box['y'] + canvas_box['height'] * 0.85
+</code></pre>
+<p>This is the thing most people miss: <em>every iframe has its own coordinate system</em>. Nested iframes stack those offsets. Forget to add them, and your clicks land on nothing.</p>
+<h2>Step 3 — Humanlike mouse movement</h2>
+<p>Block Champ only registers drugs that look like real drugs. If you teleport the mouse from A to B, the game ignores it. You need intermediate moves:</p>
+<pre><code class="language-python">steps = 40
+for i in range(steps):
+    intermediate_x = source_x + (target_x - source_x) * (i / steps)
+    intermediate_y = source_y + (target_y - source_y) * (i / steps)
+    await self.page.mouse.move(intermediate_x, intermediate_y)
+    await asyncio.sleep(0.01)
+</code></pre>
+<p>Forty steps with a 10ms sleep between each gives you a ~400ms drag — smooth enough to register. This same technique works for bot-detection bypass in legitimate testing contexts, drag-and-drop in design tools, slider inputs, anywhere mouse dynamics matter.</p>
+<h2>Step 4 — Reading a canvas with pixels</h2>
+<p>Here's the fun part. The canvas is opaque to the DOM, but Playwright can screenshot <em>just the canvas element</em> and hand you raw bytes:</p>
+<pre><code class="language-python">img_bytes = await canvas.screenshot()
+img = Image.open(io.BytesIO(img_bytes))
+</code></pre>
+<p>From there, it's just PIL. For Block Champ, I divided the canvas into a 10×10 grid, sampled one pixel at the center of each cell, and classified it as empty or filled based on brightness:</p>
+<pre><code class="language-python">grid_size = 10
+cell_w = width // grid_size
+cell_h = height // grid_size
+threshold = 220  # empty cells are near-white in this game
+
+for gx in range(grid_size):
+    for gy in range(grid_size):
+        px = gx * cell_w + cell_w // 2
+        py = gy * cell_h + cell_h // 2
+        r, g, b = pixels[px, py]
+        if r &gt; threshold and g &gt; threshold and b &gt; threshold:
+            empty_count += 1
+        else:
+            filled_count += 1
+</code></pre>
+<p>Crude, but it works. And it's the pattern you'd use to let an LLM "see" any canvas-based UI: screenshot, grid, classify, pass the grid as text to the model.</p>
+<h2>What's still missing</h2>
+<p>The current version makes <em>random</em> moves. The structure is there for smarter play; <code>choose_best_move(board_state)</code> is a placeholder waiting for real logic.</p>
+<p>Next steps I'm exploring:
+- Send the board state to an LLM as structured text and let the model pick moves
+- Use a small local vision model to classify cell shapes instead of just "empty/filled."
+- Run it headless on a schedule and track scores over time</p>
+<h2>Why this matters beyond a game</h2>
+<p>The exact same pattern — <strong>traverse → locate → screenshot → classify → act</strong> ,is how you'd build agents for:</p>
+<ul>
+<li>Figma/Miro automation</li>
+<li>In-browser CAD or music tools</li>
+<li>Any legacy internal tool that renders to canvas</li>
+<li>Visual testing of rich web apps</li>
+</ul>
+<p>The DOM is no longer the only API for the web. If you can take a screenshot and send a mouse event, you can build an agent.</p>
+<p>Repo with full code: https://github.com/Hassan-Naeem-code/Browser-Operating-Agent</p>
+<p>If you're building agents or doing browser automation, I'd love to hear what you're working on. Drop a comment or find me on GitHub.</p>
+      </article>
+      <p class="page__crosspost">Also published on <a href="https://dev.to/hassannaeem/i-built-a-browser-agent-that-plays-a-game-by-looking-at-pixels-3l86" target="_blank" rel="noopener noreferrer">dev.to<span class="sr-only"> (opens in new tab)</span></a>, where you can leave a comment.</p>
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/m-hassan-naeem" target="_blank" rel="me noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-linkedin"/></svg> Message on LinkedIn<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/projects/browser-agent">Browser Operating Agent case study</a></li><li><a href="/services/ai-agent-development">AI agent & LLM development</a></li><li><a href="/writing/esp32-psram-task-stack-flash-crash">My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task's stack lived.</a></li><li><a href="/writing/crawler-false-website-down-retries">My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.</a></li><li><a href="/writing/react-native-token-refresh-race-condition">The token refresh bug that kept logging our users out, and took me 3+ weeks to solve</a></li><li><a href="/writing">All writing</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

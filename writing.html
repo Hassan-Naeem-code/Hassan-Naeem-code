@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writing: Engineering Write-ups and Bug Hunts | Hassan Naeem</title>
+    <meta name="description" content="Engineering write-ups by Hassan Naeem: real bugs and how they were fixed, across AI agents, React Native, Node.js crawlers and embedded ESP32 firmware." />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/writing" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/writing" />
+    <meta property="og:title" content="Writing: Engineering Write-ups and Bug Hunts | Hassan Naeem" />
+    <meta property="og:description" content="Engineering write-ups by Hassan Naeem: real bugs and how they were fixed, across AI agents, React Native, Node.js crawlers and embedded ESP32 firmware." />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Writing: Engineering Write-ups and Bug Hunts | Hassan Naeem" />
+    <meta name="twitter:description" content="Engineering write-ups by Hassan Naeem: real bugs and how they were fixed, across AI agents, React Native, Node.js crawlers and embedded ESP32 firmware." />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130b" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://hassan-naeem.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "All articles",
+          "item": "https://hassan-naeem.com/writing"
+        }
+      ]
+    },
+    {
+      "@type": "Blog",
+      "name": "Hassan Naeem — Writing",
+      "url": "https://hassan-naeem.com/writing",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task's stack lived.",
+          "url": "https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash",
+          "datePublished": "2026-11-16"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.",
+          "url": "https://hassan-naeem.com/writing/crawler-false-website-down-retries",
+          "datePublished": "2026-10-14"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "The token refresh bug that kept logging our users out, and took me 3+ weeks to solve",
+          "url": "https://hassan-naeem.com/writing/react-native-token-refresh-race-condition",
+          "datePublished": "2026-10-07"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "I built a browser agent that plays a game by looking at pixels",
+          "url": "https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels",
+          "datePublished": "2026-04-21"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing">Writing</a></li><li aria-current="page">All articles</li></ol></nav>
+      <h1>Writing</h1>
+      <p class="page__lead">Write-ups about real problems I’ve hit in production and how I solved them, across AI agents, mobile apps, crawlers and embedded firmware.</p>
+      
+      <div class="project__stack"></div>
+        <article class="writing__item">
+          <p class="page__byline"><time datetime="2026-11-16">November 16, 2026</time> · 5 min read</p>
+          <h2><a href="/writing/esp32-psram-task-stack-flash-crash">My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task&#x27;s stack lived.</a></h2>
+          <p>Every token refresh rebooted my ESP32-S3 desk gadget. Nothing was corrupted, and my code had no bug: one task’s stack lived in PSRAM, and a flash write disables the cache that PSRAM sits behind.</p>
+        </article>
+        <article class="writing__item">
+          <p class="page__byline"><time datetime="2026-10-14">October 14, 2026</time> · 6 min read</p>
+          <h2><a href="/writing/crawler-false-website-down-retries">My crawler said 1 in 7 websites were down. They weren&#x27;t, and retrying made it worse.</a></h2>
+          <p>Fresh Leads told customers about 1 in 7 websites were down when they weren’t. Retries recovered none of them, waiting six hours made it worse, and the real fix was an error code I had been throwing away.</p>
+        </article>
+        <article class="writing__item">
+          <p class="page__byline"><time datetime="2026-10-07">October 7, 2026</time> · 4 min read</p>
+          <h2><a href="/writing/react-native-token-refresh-race-condition">The token refresh bug that kept logging our users out, and took me 3+ weeks to solve</a></h2>
+          <p>Users with a valid seven-hour refresh token kept getting logged out. The cause was parallel 401s racing to refresh the token at once, and the fix was a single in-flight refresh with a request queue.</p>
+        </article>
+        <article class="writing__item">
+          <p class="page__byline"><time datetime="2026-04-21">April 21, 2026</time> · 4 min read</p>
+          <h2><a href="/writing/browser-agent-plays-game-by-reading-pixels">I built a browser agent that plays a game by looking at pixels</a></h2>
+          <p>A Python Playwright agent that plays a canvas game with nothing but a mouse and a screen: nested iframes, page-global coordinates, humanlike drags and a board read from pixels.</p>
+        </article>
+      <p>Shorter code snippets live in my <a href="https://gist.github.com/Hassan-Naeem-code" target="_blank" rel="noopener noreferrer">GitHub gists<span class="sr-only"> (opens in new tab)</span></a>.</p>
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://dev.to/hassannaeem" target="_blank" rel="me noopener noreferrer">Follow on dev.to<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/projects/fresh-leads">Fresh Leads: verified local business leads (case study)</a></li><li><a href="/projects/neural-engine">Neural-Engine: a neural network from scratch in Python</a></li><li><a href="/projects/browser-agent">Browser Operating Agent: a pixel-reading Playwright agent</a></li><li><a href="/vitalens">VitaLens: live X-ray mirror in the browser</a></li><li><a href="/emotion-modeling">Emotion Modeling: affect estimation with calibrated uncertainty</a></li><li><a href="/services/ai-agent-development">AI agent & LLM development</a></li><li><a href="/services/react-native-app-development">React Native app development</a></li><li><a href="/services/nextjs-development">Next.js full-stack & SaaS development</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

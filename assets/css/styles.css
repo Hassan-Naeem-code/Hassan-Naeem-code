@@ -1489,3 +1489,37 @@ button {
 .project h3 a:hover { color: var(--accent-2); }
 .legal .page__facts { padding-left: 0; }
 .legal.page h1 { line-height: 1.12; }
+
+/* ---------- Writing (/writing, /writing/*) ---------- */
+.legal .page__byline {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+.legal .page__byline a { color: var(--fg-dim); text-decoration: none; }
+.page__article h2 { font-size: 1.45rem; }
+.page__article h3 { font-size: 1.15rem; }
+.legal blockquote {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.legal blockquote p { margin: 0; color: var(--fg); }
+.legal ol { color: var(--fg-dim); padding-left: 1.25rem; margin-bottom: 1rem; }
+.legal ol li { margin-bottom: 0.35rem; }
+.legal strong { color: var(--fg); }
+.legal pre code { font-size: 1em; }
+.legal hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+.page__crosspost { font-size: 0.92rem; font-style: italic; }
+.writing__item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.legal .writing__item h2 { margin: 0.35rem 0 0.5rem; font-size: 1.3rem; }
+.legal .writing__item h2 a { color: var(--fg); text-decoration: none; }
+.legal .writing__item h2 a:hover { color: var(--accent-2); }
+.legal .page__crumbs ol { padding-left: 0; }

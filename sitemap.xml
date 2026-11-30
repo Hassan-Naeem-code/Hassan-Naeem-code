@@ -65,6 +65,36 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://hassan-naeem.com/writing</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hassan-naeem.com/writing/crawler-false-website-down-retries</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hassan-naeem.com/writing/react-native-token-refresh-race-condition</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://hassan-naeem.com/vitalens</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>

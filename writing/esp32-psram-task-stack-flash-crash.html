@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My ESP32 gadget crashed every time it refreshed a token. The bug… | Hassan Naeem</title>
+    <meta name="description" content="Every token refresh rebooted my ESP32-S3 desk gadget. Nothing was corrupted, and my code had no bug: one task&#x27;s stack lived in PSRAM, and a flash write…" />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash" />
+    <meta property="og:title" content="My ESP32 gadget crashed every time it refreshed a token. The bug… | Hassan Naeem" />
+    <meta property="og:description" content="Every token refresh rebooted my ESP32-S3 desk gadget. Nothing was corrupted, and my code had no bug: one task&#x27;s stack lived in PSRAM, and a flash write…" />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="My ESP32 gadget crashed every time it refreshed a token. The bug… | Hassan Naeem" />
+    <meta name="twitter:description" content="Every token refresh rebooted my ESP32-S3 desk gadget. Nothing was corrupted, and my code had no bug: one task&#x27;s stack lived in PSRAM, and a flash write…" />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130b" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://hassan-naeem.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ESP32 PSRAM stack crash",
+          "item": "https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task's stack lived.",
+      "description": "Every token refresh rebooted my ESP32-S3 desk gadget. Nothing was corrupted, and my code had no bug: one task's stack lived in PSRAM, and a flash write…",
+      "datePublished": "2026-11-16T02:19:04Z",
+      "dateModified": "2026-11-16T02:19:04Z",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "mainEntityOfPage": "https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash",
+      "url": "https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash",
+      "keywords": [
+        "esp32",
+        "embedded",
+        "c",
+        "debugging"
+      ],
+      "sameAs": "https://dev.to/hassannaeem/my-esp32-gadget-crashed-every-time-it-refreshed-a-token-the-bug-was-in-where-the-tasks-stack-5cp9"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing">Writing</a></li><li aria-current="page">ESP32 PSRAM stack crash</li></ol></nav>
+      <h1>My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task&#x27;s stack lived.</h1>
+      <p class="page__lead">Every token refresh rebooted my ESP32-S3 desk gadget. Nothing was corrupted, and my code had no bug: one task’s stack lived in PSRAM, and a flash write disables the cache that PSRAM sits behind.<br><span class="page__byline">By <a href="/">Hassan Naeem</a> · <time datetime="2026-11-16">November 16, 2026</time> · 5 min read</span></p>
+      
+      <div class="project__stack"><span>esp32</span><span>embedded</span><span>c</span><span>debugging</span></div>
+      <article class="page__article">
+<p>I've been building <strong>Ava</strong>, a personal desk gadget on a Waveshare ESP32-S3 1.75" round AMOLED board, using Meta's open source <strong>Muse Gadgets SDK</strong>. The SDK gives you the firmware for pairing, a Bluetooth companion, a display UI and a session with the Muse backend, and you bring the hardware.</p>
+<p>Everything worked, until the gadget hit its first token refresh. Then it crashed and rebooted. Every time.</p>
+<p>No memory corruption, no null pointer, nothing in my own code. The cause was <strong>which kind of RAM a single task's stack lived in</strong>. It's an easy one to miss on any ESP32 with PSRAM, so here's the whole story.</p>
+<h2>The symptom</h2>
+<ul>
+<li>The gadget pairs, connects and runs fine.</li>
+<li>When its session token needs refreshing, it <strong>asserts and reboots</strong>.</li>
+<li>The assert fires in <code>esp_task_stack_is_sane_cache_disabled()</code>, deep inside ESP-IDF's flash code.</li>
+</ul>
+<p>That function name is the clue. It's ESP-IDF checking that <strong>the current task's stack is usable while the flash cache is disabled</strong>.</p>
+<h2>Background: why a flash write cares about your stack</h2>
+<p>On an ESP32-S3 there are two kinds of RAM:</p>
+<ul>
+<li><strong>Internal SRAM</strong>: small (a few hundred KB) and always accessible.</li>
+<li><strong>PSRAM</strong>: external, large (8 MB on this board), and accessed <strong>through the same cache as flash</strong>.</li>
+</ul>
+<p>Writing to flash, which includes saving anything to NVS (the key-value store), temporarily <strong>disables that cache</strong>. While it's off, anything that lives in PSRAM is unreachable, <strong>including the stack of the task that's doing the write</strong>.</p>
+<p>So ESP-IDF checks before every flash operation. If your task's stack is in PSRAM and the cache is about to go away, it asserts rather than let the CPU read garbage from its own stack. (Boards that also run code and read-only data from PSRAM can keep the cache on during writes, and the check passes. This board's build doesn't.)</p>
+<h2>The root cause: a helper that saves RAM, used by the wrong task</h2>
+<p>Internal RAM is precious on these boards. The SDK has a small helper for short-lived tasks like pairing timers, Wi-Fi scan refresh and provisioning, and on boards that opt in it puts their stacks in <strong>PSRAM</strong>:</p>
+<pre><code class="language-c">static inline BaseType_t helper_task_create(TaskFunction_t fn, const char *name,
+                                            uint32_t stack_bytes, void *arg,
+                                            UBaseType_t priority, TaskHandle_t *out)
+{
+#if HELPER_TASK_STACK_IN_PSRAM
+    return xTaskCreateWithCaps(fn, name, stack_bytes, arg, priority, out,
+                               MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+#else
+    return xTaskCreate(fn, name, stack_bytes, arg, priority, out);
+#endif
+}
+</code></pre>
+<p>That's a good trick for tasks that never touch flash. The task that fetches the backend session, <code>muse_vm</code>, was created with it:</p>
+<pre><code class="language-c">if (helper_task_create(hatch_vm_task, &quot;muse_vm&quot;, 8192, &amp;req, 4, NULL) != pdPASS) {
+    return false;
+}
+</code></pre>
+<p>And <code>muse_vm</code> <strong>does</strong> touch flash: when it refreshes the token, it <strong>saves the new one to NVS</strong>. The NVS write disabled the cache, the cache took the stack with it, and ESP-IDF asserted. (The SDK's own header actually warns about this. The crash came from a task that broke the rule.)</p>
+<h2>Fix, part 1: put that task's stack back in internal RAM</h2>
+<p>The fix itself is one line: create <code>muse_vm</code> with plain <code>xTaskCreate</code>, which allocates the stack from internal RAM.</p>
+<pre><code class="language-c">if (xTaskCreate(hatch_vm_task, &quot;muse_vm&quot;, 8192, &amp;req, 4, NULL) != pdPASS) {
+    ESP_LOGE(TAG, &quot;muse_vm task not created: internal RAM %uK free, largest block %uK&quot;,
+             (unsigned)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL) / 1024),
+             (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL) / 1024));
+    return false;
+}
+</code></pre>
+<p>Two details matter here:</p>
+<ul>
+<li><strong>The task must now end with <code>vTaskDelete(NULL)</code>, not the helper's delete.</strong> A task created <code>WithCaps</code> has to be freed by the matching <code>WithCaps</code> delete. Mixing the two leaks the stack and the task control block, or worse.</li>
+<li><strong>Log the heap when creation fails.</strong> "Task not created" tells you nothing. <strong>Free internal RAM</strong> and the <strong>largest free block</strong> tell you whether you're out of memory or just fragmented, and on these boards that difference is the whole problem.</li>
+</ul>
+<p>Which brings me to part 2.</p>
+<h2>Fix, part 2: there was no 8 KB block left</h2>
+<p>With the stack back in internal RAM, <code>muse_vm</code> needed <strong>one contiguous 8 KB block</strong> of it. On my board there wasn't one.</p>
+<p>The reason was Bluetooth. The SDK starts the <strong>NimBLE stack at boot</strong> on most boards, because the BLE controller needs its own large internal block (around 30 KB) and it's easiest to grab that before TLS and the backend session fragment the heap. On the 1.75C, NimBLE at boot plus everything else left no 8 KB hole for <code>muse_vm</code>.</p>
+<p>The SDK already had an answer for a similar board: on the CrowPanel, and upstream on the non-C version of this board, BLE starts <strong>lazily</strong>, only when it's needed. I did the same for the 1.75C:</p>
+<pre><code class="language-c">#if CONFIG_MUSE_ENABLED &amp;&amp; CONFIG_SPIRAM &amp;&amp; !CONFIG_MUSE_BOARD_CROWPANEL_ADVANCE_43 &amp;&amp; \
+    !CONFIG_MUSE_BOARD_WAVESHARE_S3_175C
+        // ... bring the BLE stack up at boot ...
+        // The CrowPanel starts it lazily instead. So does the 1.75C:
+        // the idle stack leaves no 8 KB block for the muse_vm task.
+        start_ble_setup_server_if_needed();
+#endif
+</code></pre>
+<p><code>muse_vm</code> got its 8 KB, and the token refresh stopped crashing.</p>
+<h2>Fix, part 3: lazy start broke "forget all paired phones"</h2>
+<p>Changing when a subsystem starts usually breaks something that assumed it was already running. Here it was <strong>"forget all paired phones"</strong>. Simplified, the original looked like this:</p>
+<pre><code class="language-c">void muse_ble_forget_all(void)
+{
+    if (muse_link_ble_started()) {
+        ble_store_clear();
+        return;
+    }
+    // stack not up: nothing happened, and the bonds were still in NVS
+}
+</code></pre>
+<p>With BLE no longer started at boot, <code>ble_store_clear()</code> often had nothing to clear. NimBLE keeps bonds <strong>persisted in NVS</strong> and loads them again whenever the stack starts. So the user tapped "forget", nothing was deleted, and the next time Bluetooth came up, <strong>the "forgotten" phones were paired again</strong>. That's a privacy bug, not just a UX one.</p>
+<p>The fix has two halves.</p>
+<p><strong>When the stack is down, delete the bonds where they're actually stored:</strong></p>
+<pre><code class="language-c">#define NIMBLE_BOND_NS &quot;nimble_bond&quot;
+
+    s_forget_pending = true;
+    nvs_handle_t h;
+    esp_err_t err = nvs_open(NIMBLE_BOND_NS, NVS_READWRITE, &amp;h);
+    if (err == ESP_OK) {
+        err = nvs_erase_all(h);
+        if (err == ESP_OK) err = nvs_commit(h);
+        nvs_close(h);
+    }
+</code></pre>
+<p><strong>Then close the race.</strong> If the stack happened to be <em>starting</em> while "forget" ran, it may already have loaded the old bonds into memory. So a flag makes the <strong>first connection after a forget</strong> clear the store again, before the link can encrypt with an old bond:</p>
+<pre><code class="language-c">case BLE_GAP_EVENT_CONNECT:
+    if (ev-&gt;connect.status == 0) {
+        if (s_forget_pending) {
+            s_forget_pending = false;
+            ble_store_clear();
+        }
+        // ...
+    }
+</code></pre>
+<h2>What I took away from it</h2>
+<ol>
+<li><strong>On ESP32, "where is this task's stack?" is a real question.</strong> PSRAM stacks save internal RAM, but any task that writes flash or NVS needs an internal stack, unless your build keeps the cache on during writes.</li>
+<li><strong>When an allocation fails, log free memory <em>and</em> the largest free block.</strong> Fragmentation hides behind a healthy free-memory number.</li>
+<li><strong>When you make a subsystem start lazily, audit everything that assumed it was running.</strong> "Forget paired devices" is exactly the kind of rarely tested path that breaks quietly.</li>
+<li><strong>Read the SDK's own headers.</strong> The rule that caused this crash was written right there in a comment. I found it after the backtrace, not before.</li>
+</ol>
+<p>The fix was 43 lines across two files. Finding <em>why</em> a flash write crashed meant understanding how the cache, PSRAM and NVS interact on this chip, and that's knowledge I'll use on every ESP32 project from now on.</p>
+<hr />
+<p><em>Have you been bitten by PSRAM stacks or heap fragmentation on an ESP32? I'd love to hear how you tracked it down.</em></p>
+<p><em>I'm Hassan Naeem, an AI engineer who also builds hardware for fun. More of my projects, including live demos, are at <a target="_blank" rel="noopener noreferrer" href="https://hassan-naeem.com">hassan-naeem.com</a>.</em></p>
+      </article>
+      <p class="page__crosspost">Also published on <a href="https://dev.to/hassannaeem/my-esp32-gadget-crashed-every-time-it-refreshed-a-token-the-bug-was-in-where-the-tasks-stack-5cp9" target="_blank" rel="noopener noreferrer">dev.to<span class="sr-only"> (opens in new tab)</span></a>, where you can leave a comment.</p>
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/m-hassan-naeem" target="_blank" rel="me noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-linkedin"/></svg> Message on LinkedIn<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/writing/crawler-false-website-down-retries">My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.</a></li><li><a href="/writing/react-native-token-refresh-race-condition">The token refresh bug that kept logging our users out, and took me 3+ weeks to solve</a></li><li><a href="/writing/browser-agent-plays-game-by-reading-pixels">I built a browser agent that plays a game by looking at pixels</a></li><li><a href="/writing">All writing</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

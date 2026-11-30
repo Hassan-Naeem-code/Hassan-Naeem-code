@@ -53,10 +53,10 @@
 
 ## Writing
 
-- [My ESP32 gadget crashed every time it refreshed a token](https://dev.to/hassannaeem/my-esp32-gadget-crashed-every-time-it-refreshed-a-token-the-bug-was-in-where-the-tasks-stack-5cp9) (Nov 2026)
-- [My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.](https://dev.to/hassannaeem/my-crawler-said-1-in-7-websites-were-down-they-werent-and-retrying-made-it-worse-2hf0) (Oct 2026)
-- [The token refresh bug that kept logging our users out](https://dev.to/hassannaeem/the-token-refresh-bug-that-kept-logging-our-users-out-and-took-me-3-weeks-to-solve-gm) (Oct 2026)
-- [I built a browser agent that plays a game by looking at pixels](https://dev.to/hassannaeem/i-built-a-browser-agent-that-plays-a-game-by-looking-at-pixels-3l86) (Apr 2026)
+- [My ESP32 gadget crashed every time it refreshed a token](https://hassan-naeem.com/writing/esp32-psram-task-stack-flash-crash) (Nov 2026)
+- [My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.](https://hassan-naeem.com/writing/crawler-false-website-down-retries) (Oct 2026)
+- [The token refresh bug that kept logging our users out](https://hassan-naeem.com/writing/react-native-token-refresh-race-condition) (Oct 2026)
+- [I built a browser agent that plays a game by looking at pixels](https://hassan-naeem.com/writing/browser-agent-plays-game-by-reading-pixels) (Apr 2026)
 
 ## Links
 
@@ -64,7 +64,7 @@
 - Resume (PDF): https://hassan-naeem.com/assets/pdf/Hassan_Naeem_AI_Resume.pdf
 - GitHub: https://github.com/Hassan-Naeem-code
 - LinkedIn: https://www.linkedin.com/in/m-hassan-naeem
-- Writing: https://dev.to/hassannaeem
+- Writing: https://hassan-naeem.com/writing (also on https://dev.to/hassannaeem)
 - Facebook: https://www.facebook.com/profile.php?id=61582604531729
 - Instagram: https://www.instagram.com/thehassannaeem/
 - Contact: via LinkedIn or the email on the portfolio

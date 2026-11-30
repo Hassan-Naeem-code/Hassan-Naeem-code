@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My crawler said 1 in 7 websites were down. They weren&#x27;t, and… | Hassan Naeem</title>
+    <meta name="description" content="Fresh Leads told customers about 1 in 7 websites were down when they weren&#x27;t. Retries recovered none of them, waiting six hours made it worse, and the…" />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/writing/crawler-false-website-down-retries" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/writing/crawler-false-website-down-retries" />
+    <meta property="og:title" content="My crawler said 1 in 7 websites were down. They weren&#x27;t, and… | Hassan Naeem" />
+    <meta property="og:description" content="Fresh Leads told customers about 1 in 7 websites were down when they weren&#x27;t. Retries recovered none of them, waiting six hours made it worse, and the…" />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="My crawler said 1 in 7 websites were down. They weren&#x27;t, and… | Hassan Naeem" />
+    <meta name="twitter:description" content="Fresh Leads told customers about 1 in 7 websites were down when they weren&#x27;t. Retries recovered none of them, waiting six hours made it worse, and the…" />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130b" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://hassan-naeem.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Crawler said sites were down",
+          "item": "https://hassan-naeem.com/writing/crawler-false-website-down-retries"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "My crawler said 1 in 7 websites were down. They weren't, and retrying made it worse.",
+      "description": "Fresh Leads told customers about 1 in 7 websites were down when they weren't. Retries recovered none of them, waiting six hours made it worse, and the…",
+      "datePublished": "2026-10-14T04:32:01Z",
+      "dateModified": "2026-10-14T04:32:01Z",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "mainEntityOfPage": "https://hassan-naeem.com/writing/crawler-false-website-down-retries",
+      "url": "https://hassan-naeem.com/writing/crawler-false-website-down-retries",
+      "keywords": [
+        "node",
+        "javascript",
+        "webdev",
+        "debugging"
+      ],
+      "sameAs": "https://dev.to/hassannaeem/my-crawler-said-1-in-7-websites-were-down-they-werent-and-retrying-made-it-worse-2hf0"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing">Writing</a></li><li aria-current="page">Crawler said sites were down</li></ol></nav>
+      <h1>My crawler said 1 in 7 websites were down. They weren&#x27;t, and retrying made it worse.</h1>
+      <p class="page__lead">Fresh Leads told customers about 1 in 7 websites were down when they weren’t. Retries recovered none of them, waiting six hours made it worse, and the real fix was an error code I had been throwing away.<br><span class="page__byline">By <a href="/">Hassan Naeem</a> · <time datetime="2026-10-14">October 14, 2026</time> · 6 min read</span></p>
+      
+      <div class="project__stack"><span>node</span><span>javascript</span><span>webdev</span><span>debugging</span></div>
+      <article class="page__article">
+<p>I'm building <a target="_blank" rel="noopener noreferrer" href="https://www.fresh-leads.io">Fresh Leads</a>, a tool that finds local businesses and grades their websites so agencies know who to pitch. One of the strongest signals it reports is simple:</p>
+<blockquote>
+<p><strong>"Their website is down."</strong></p>
+</blockquote>
+<p>If you sell web design, that's the best cold-call opener there is. It's also the worst thing to get wrong. If a customer calls a coffee shop and says "your site is down" while the owner is looking at it working fine, the customer loses the call and I lose the customer.</p>
+<p>So when I finally checked those verdicts properly, the result hurt.</p>
+<h2>The measurement</h2>
+<p>I took 47 sites that one crawl had recorded as unreachable and opened each one from my laptop.</p>
+<p><strong>6 of them loaded instantly.</strong> That's 13% wrong. A second, larger run gave the same answer: 56 of 413, or 14%. Two of the "dead" sites belonged to well-known coffee chains, and both were serving pages perfectly well.</p>
+<p>The cause wasn't hard to guess. The crawler runs on a serverless platform, so every request comes from a <strong>datacentre IP address</strong>. Cloudflare, Shopify and similar platforms block or challenge datacentre traffic as a matter of routine. To my crawler, a site that blocks it looks the same as a site that doesn't exist.</p>
+<p><strong>"Did not answer us" and "is down" are not the same sentence.</strong></p>
+<p>I tried three fixes. The first two failed, and the way they failed taught me more than the fix that worked.</p>
+<h2>Attempt 1: just retry the failures</h2>
+<p>The original pipeline already had a "quiet re-check" stage. Any site that failed during the main crawl (24 fetches running at once) was retried later, three at a time with a longer timeout. The reasoning sounded right: a big concurrent crawl causes throttling, so a gentle second try should get a truer answer.</p>
+<p>That stage took up <strong>22% of every search's runtime</strong>. Nothing recorded what it actually recovered, so I added two counters, <code>recheck_tried</code> and <code>recheck_recovered</code>, and let it run on real production searches.</p>
+<pre><code class="language-plaintext">36 sites retried across 6 production searches
+ 0 recovered
+</code></pre>
+<p>Not "low". <strong>Zero.</strong></p>
+<p>And looking back, it could never have been anything else. A block is <em>perfectly consistent</em>. If an IP gets blocked, it gets blocked again eight seconds later, and it'll keep getting blocked at any concurrency and with any timeout. Retries catch slow hosts. They can't catch refusals, and refusals were nearly all I had.</p>
+<p>I deleted the stage. Searches got 22% faster, and the results didn't change at all.</p>
+<h2>Attempt 2: wait six hours and check again</h2>
+<p>Next idea: if retrying <em>immediately</em> can't tell a block from a dead site, maybe <strong>time</strong> can. A dead site stays dead. A flaky one recovers.</p>
+<p>So I wrote <code>confirmDown()</code>. A first failure is recorded with a timestamp but never shown to the customer. Only a second failure <strong>at least six hours later</strong>, from a fresh connection, is allowed to say "down". A success at any point clears the record.</p>
+<pre><code class="language-ts">export function confirmDown(previous: Audit | null, next: Audit, now = Date.now()): Audit {
+  // It answered: whatever happened before, it isn't down.
+  if (next.reachable !== false) return { ...next, firstDownAt: null, downConfirmed: false };
+
+  const firstDownAt = previous &amp;&amp; !previous.reachable &amp;&amp; previous.firstDownAt
+    ? previous.firstDownAt
+    : new Date(now).toISOString();
+
+  const since = now - new Date(firstDownAt).getTime();
+  // A clock that has gone backwards must not confirm anything.
+  const confirmed = Number.isFinite(since) &amp;&amp; since &gt;= SIX_HOURS;
+  return { ...next, firstDownAt, downConfirmed: confirmed };
+}
+</code></pre>
+<p>It's clean, testable, and it feels rigorous. Two days later I checked it against reality: of 60 sites it had <strong>confirmed</strong> down, 13 loaded instantly from a normal connection.</p>
+<pre><code class="language-plaintext">unconfirmed failures   14% wrong
+confirmed failures     22% wrong
+</code></pre>
+<p><strong>Confirmation made it worse.</strong></p>
+<p>The reason is obvious once you see it. Waiting six hours filters out <em>transient</em> failures, like a server that was briefly overloaded. Those were the cases that would have recovered anyway. A datacentre block isn't transient. It fails the first check and the second one too. So the filter removed the harmless cases and left a pool that was <strong>concentrated</strong> with exactly the false verdicts it was supposed to exclude.</p>
+<p>Time can't tell a block from a dead site. I needed a different signal.</p>
+<h2>Attempt 3: read the error I was throwing away</h2>
+<p>The signal had been there the whole time. My fetch wrapper looked like this:</p>
+<pre><code class="language-ts">try {
+  return await fetch(url, { signal });
+} catch {
+  return null; // 🪦 every reason for failure, flattened into one
+}
+</code></pre>
+<p>Node's <code>fetch</code> tells you <em>why</em> a request failed, in <code>error.cause.code</code>. And some of those reasons are proof, while others aren't:</p>
+<div class="page__table"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>What it means</th>
+<th>Can a browser on any network load it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENOTFOUND</code></td>
+<td>DNS has no record for the domain</td>
+<td>No. It's gone.</td>
+</tr>
+<tr>
+<td><code>ECONNREFUSED</code></td>
+<td>The host answered and nothing is listening on the port</td>
+<td>No. It's down.</td>
+</tr>
+<tr>
+<td>timeout, <code>ECONNRESET</code>, aborted TLS handshake, …</td>
+<td>Something is there but won't talk to <em>us</em></td>
+<td>Often, yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is exactly what being blocked from a datacentre looks like. It's indistinguishable from a slow or hostile server, so I can't call it "down".</p>
+<p>So I kept the reason:</p>
+<pre><code class="language-ts">let lastFailure: string | null = null;
+
+try {
+  const res = await fetch(url, { signal });
+  lastFailure = null;
+  return res;
+} catch (e) {
+  // Node puts the useful part in `cause.code`: ENOTFOUND when DNS has nothing,
+  // ECONNREFUSED when nothing is listening, a timeout or reset when something
+  // is there but won't talk to us.
+  const cause = (e as { cause?: { code?: string } })?.cause;
+  lastFailure = cause?.code ?? (e as Error)?.name ?? &quot;unknown&quot;;
+  return null;
+}
+</code></pre>
+<p>And I made <code>reachable</code> <strong>three-valued</strong> instead of a boolean:</p>
+<pre><code class="language-ts">export function failureIsFatal(code: string | null | undefined): boolean {
+  return code === &quot;ENOTFOUND&quot; || code === &quot;ECONNREFUSED&quot;;
+}
+
+// After both http:// and https:// have failed:
+return {
+  reachable: failureIsFatal(lastFailure) ? false : null,
+  failure: lastFailure,
+  // ...every other finding is null too: we didn't see the page
+};
+</code></pre>
+<ul>
+<li><code>true</code>: we fetched it.</li>
+<li><code>false</code>: we have <strong>proof</strong> it's down (no DNS record, or the port refused).</li>
+<li><code>null</code>: we couldn't reach it, and we can't say why.</li>
+</ul>
+<p><code>confirmDown()</code> stayed, but only for the <code>false</code> case. A second look is cheap, and a wrong "down" is still the most expensive thing the product can say. What it no longer does is turn an inconclusive failure into a confident one just because it happened twice.</p>
+<h2>The <code>null</code> that wasn't "fine"</h2>
+<p>One trap is worth calling out, because I nearly fell into it.</p>
+<p>My scoring code treats an audited site with no problems found as a <em>good</em> site. If "couldn't reach it" had been stored as "audited, no problems found", every blocked site would quietly have been graded <strong>healthy</strong>. The bug would just have flipped from "falsely down" to "falsely fine".</p>
+<p>So <code>null</code> means <strong>not audited</strong>. The lead shows up as "we haven't checked their website yet", and its grade can go up later once we manage to look. It never drops now because of a claim we can't back up.</p>
+<p>I also found that a <strong>deadline test was asserting the bug</strong>. When an audit ran out of its time budget, it returned <code>reachable: false</code>, which reported <em>my</em> timeout as a fact about <em>their</em> website. That test now expects <code>null</code>.</p>
+<h2>The cache still believed the old rule</h2>
+<p>Fixing the crawler didn't fix the data it had already written. When I counted the live table, there were 2,141 businesses whose sites showed as down, and <strong>1,501 of them had no failure code at all</strong>. They'd been decided by a rule I'd already retired. Seventy per cent of the claim rested on evidence I'd stopped trusting.</p>
+<p>I didn't run a backfill. The verdict is now <strong>earned on read</strong>: a row has to say it failed twice <em>and</em> that it failed with a fatal code. A row that can't answer the second question reads as "not checked", and the next crawl settles it under the current rule.</p>
+<h2>What I took away from it</h2>
+<ol>
+<li><strong>Measure what your retry actually recovers.</strong> Mine cost 22% of every search and recovered nothing. Two integer counters would have told me that months earlier.</li>
+<li><strong>Retries and waiting only fix transient failures.</strong> If the failure is consistent, as a block is, repeating the check just confirms the wrong answer with more confidence.</li>
+<li><strong>Filtering can concentrate errors instead of removing them.</strong> If your filter removes the cases that were never the problem, what's left can be <em>worse</em> than what you started with.</li>
+<li><strong>Never <code>catch { return null }</code> at a boundary that makes a decision.</strong> The reason for the failure <em>was</em> the signal.</li>
+<li><strong>"Unknown" deserves its own value.</strong> A boolean forced me to pick between two lies. <code>null</code> let the code tell the truth: <em>we didn't manage to look.</em></li>
+</ol>
+<p>The fix ended up being a few lines. The lesson was that <strong>"we couldn't reach it" is a fact about you, not about them</strong>, and the code should never say otherwise.</p>
+<hr />
+<p><em>Have you been burned by a check that was confidently wrong? Or a retry loop that turned out to do nothing? Tell me in the comments.</em></p>
+      </article>
+      <p class="page__crosspost">Also published on <a href="https://dev.to/hassannaeem/my-crawler-said-1-in-7-websites-were-down-they-werent-and-retrying-made-it-worse-2hf0" target="_blank" rel="noopener noreferrer">dev.to<span class="sr-only"> (opens in new tab)</span></a>, where you can leave a comment.</p>
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/m-hassan-naeem" target="_blank" rel="me noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-linkedin"/></svg> Message on LinkedIn<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/projects/fresh-leads">Fresh Leads case study</a></li><li><a href="/writing/esp32-psram-task-stack-flash-crash">My ESP32 gadget crashed every time it refreshed a token. The bug was in where the task's stack lived.</a></li><li><a href="/writing/react-native-token-refresh-race-condition">The token refresh bug that kept logging our users out, and took me 3+ weeks to solve</a></li><li><a href="/writing/browser-agent-plays-game-by-reading-pixels">I built a browser agent that plays a game by looking at pixels</a></li><li><a href="/writing">All writing</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
