@@ -150,6 +150,27 @@ ask_me_about: [LLMs, Agents, RAG, React Native, Python, TypeScript]
 
 ---
 
+### 🏢 Open-source contributions
+
+Merged work in projects from Meta, Espressif and Adafruit. Every hardware change was tested on a real board (Waveshare ESP32-S3-Touch-AMOLED-1.75C) before I sent it.
+
+| Project | Contribution | Status |
+|---|---|---|
+| **Meta · [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk)** | [Show a typed turn's reply one message at a time](https://github.com/facebookincubator/muse-gadget-sdk/pull/510) (interleaved streaming output) | ✅ Merged |
+| | [Show Muse's Markdown replies as plain text](https://github.com/facebookincubator/muse-gadget-sdk/pull/454) on device screens | ✅ Merged |
+| | [AIPI Lite: put setup stacks and static buffers in PSRAM](https://github.com/facebookincubator/muse-gadget-sdk/pull/445) | ✅ Merged |
+| | [Build the host tests on macOS](https://github.com/facebookincubator/muse-gadget-sdk/pull/417) | ✅ Merged |
+| | [Open audio before the boot animation's pause](https://github.com/facebookincubator/muse-gadget-sdk/pull/416) | ✅ Merged |
+| **Espressif · [Arduino core for ESP32](https://github.com/espressif/arduino-esp32)** | [Add the Waveshare ESP32-S3-Touch-AMOLED-1.75 and 1.75C boards](https://github.com/espressif/arduino-esp32/pull/13145) | ✅ Merged |
+| | [Fix the AMOLED 2.06's SD, SPI and 32 MB partition settings](https://github.com/espressif/arduino-esp32/pull/13149) | ✅ Merged |
+| | [Fix partition schemes that silently fell back to the default table](https://github.com/espressif/arduino-esp32/pull/13178) on three boards | ✅ Merged |
+| **Adafruit · [CircuitPython](https://github.com/adafruit/circuitpython)** | [Add the Waveshare ESP32-S3-Touch-AMOLED-1.75 and 1.75C](https://github.com/adafruit/circuitpython/pull/11960) | ✅ Merged |
+| | [Download pages on circuitpython.org](https://github.com/adafruit/circuitpython-org/pull/1851) | 🔄 In review |
+| **Linux Foundation · [Zephyr RTOS](https://github.com/zephyrproject-rtos/zephyr)** | [Board support for the ESP32-S3-Touch-AMOLED-1.75C](https://github.com/zephyrproject-rtos/zephyr/pull/126860) | 🔄 In review |
+| **[PlatformIO](https://github.com/platformio/platform-espressif32)** | [Add the 1.75 and 1.75C boards](https://github.com/platformio/platform-espressif32/pull/1796) | 🔄 In review |
+
+---
+
 ### 🌟 Featured Projects
 
 <table>
