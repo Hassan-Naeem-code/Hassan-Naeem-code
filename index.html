@@ -101,7 +101,7 @@
     />
 
     <!-- Styles (bump ?v= when the file changes; assets are cached as immutable) -->
-    <link rel="stylesheet" href="./assets/css/styles.css?v=20261125" />
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261130" />
 
     <!-- Structured data: Person schema (Google rich results) -->
     <script type="application/ld+json">
@@ -111,7 +111,7 @@
   "@id": "https://hassan-naeem.com/",
   "url": "https://hassan-naeem.com/",
   "name": "Hassan Naeem — AI Engineer",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-11-30",
   "mainEntity": {
     "@type": "Person",
     "name": "Hassan Naeem",
@@ -237,6 +237,7 @@
           <li><a href="#skills" class="nav__link">Skills</a></li>
           <li><a href="#experience" class="nav__link">Experience</a></li>
           <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#services" class="nav__link">Services</a></li>
           <li><a href="#writing" class="nav__link">Writing</a></li>
           <li><a href="#education" class="nav__link">Education</a></li>
           <li><a href="#contact" class="nav__link">Contact</a></li>
@@ -1010,7 +1011,7 @@
               </div>
               <h3>Fresh Leads · Verified Local Leads</h3>
               <p class="project__metric">
-                Live SaaS · 571 passing tests · Stripe billing
+                Live SaaS · 1,590+ tests · Stripe billing
               </p>
               <p>
                 A live SaaS that finds local businesses, verifies their phone
@@ -1018,13 +1019,15 @@
                 they're still trading, and scores each one against a
                 <strong>buyer playbook</strong>, so two sellers on the same
                 street get different lists. Public API, Stripe billing, required
-                2FA, and <strong>571 passing tests</strong>.
+                2FA, an MCP connector for AI apps, and
+                <strong>1,590+ tests</strong>.
               </p>
               <div class="project__stack">
                 <span>Next.js 15</span><span>React 19</span
                 ><span>TypeScript</span><span>Supabase</span
                 ><span>Postgres RLS</span><span>Stripe</span>
               </div>
+              <a class="project__case" href="/projects/fresh-leads">Read the Fresh Leads case study <span aria-hidden="true">→</span></a>
             </article>
 
             <article class="project" data-reveal>
@@ -1088,6 +1091,7 @@
                 ><span>MLP</span><span>Interactive Guide</span
                 ><span>Zero deps</span>
               </div>
+              <a class="project__case" href="/projects/neural-engine">Read the Neural-Engine deep dive <span aria-hidden="true">→</span></a>
             </article>
           </div>
 
@@ -1163,6 +1167,7 @@
                 <span>Python</span><span>Playwright</span><span>PIL</span
                 ><span>Async</span><span>Computer Vision</span>
               </div>
+              <a class="project__case" href="/projects/browser-agent">Read the Browser Agent breakdown <span aria-hidden="true">→</span></a>
             </article>
 
             <article class="project">
@@ -1339,11 +1344,60 @@
         </div>
       </section>
 
+      <!-- ============ SERVICES ============ -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section__head" data-reveal>
+            <span class="section__num">05</span>
+            <h2 class="section__title">Services</h2>
+            <div class="section__line"></div>
+          </div>
+
+          <div class="projects__grid">
+            <article class="project" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-robot" />
+                </svg>
+              </div>
+              <h3><a href="/services/ai-agent-development">AI agent &amp; LLM development</a></h3>
+              <p>Tool-calling and multi-agent systems, RAG over your data, MCP connectors and voice agents, built to be reliable in production.</p>
+              <div class="project__stack"><span>Python</span><span>FastAPI</span><span>Claude API</span><span>AWS Bedrock</span><span>RAG</span></div>
+              <a class="project__case" href="/services/ai-agent-development">How I can help <span aria-hidden="true">→</span><span class="sr-only"> with AI agent &amp; LLM development</span></a>
+            </article>
+
+            <article class="project" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-desktop" />
+                </svg>
+              </div>
+              <h3><a href="/services/react-native-app-development">React Native app development</a></h3>
+              <p>iOS and Android apps from one TypeScript codebase, with real-time tracking, payments, calling and AI features.</p>
+              <div class="project__stack"><span>React Native</span><span>TypeScript</span><span>Firebase</span><span>GraphQL</span></div>
+              <a class="project__case" href="/services/react-native-app-development">How I can help <span aria-hidden="true">→</span><span class="sr-only"> with React Native app development</span></a>
+            </article>
+
+            <article class="project" data-reveal>
+              <div class="project__head">
+                <svg class="icon project__icon" aria-hidden="true">
+                  <use href="/assets/img/icons.svg?v=20261116b#i-server-network" />
+                </svg>
+              </div>
+              <h3><a href="/services/nextjs-development">Next.js full-stack &amp; SaaS</a></h3>
+              <p>Production web apps and SaaS: auth, Stripe billing, Postgres, APIs and AI features, tested and deployed.</p>
+              <div class="project__stack"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Stripe</span></div>
+              <a class="project__case" href="/services/nextjs-development">How I can help <span aria-hidden="true">→</span><span class="sr-only"> with Next.js full-stack &amp; SaaS</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ WRITING ============ -->
       <section class="section" id="writing">
         <div class="container">
           <div class="section__head" data-reveal>
-            <span class="section__num">05</span>
+            <span class="section__num">06</span>
             <h2 class="section__title">Writing &amp; open source</h2>
             <div class="section__line"></div>
           </div>
@@ -1688,7 +1742,7 @@
       <section class="section" id="education">
         <div class="container">
           <div class="section__head" data-reveal>
-            <span class="section__num">06</span>
+            <span class="section__num">07</span>
             <h2 class="section__title">Education</h2>
             <div class="section__line"></div>
           </div>
@@ -1737,7 +1791,7 @@
       <section class="section contact" id="contact">
         <div class="container">
           <div class="contact__card" data-reveal>
-            <span class="section__num">07</span>
+            <span class="section__num">08</span>
             <h2 class="contact__title">
               Let's build <span class="gradient-text">something together</span>
             </h2>

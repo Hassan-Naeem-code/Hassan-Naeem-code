@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Playwright Browser Agent That Reads Pixels | Hassan Naeem</title>
+    <meta name="description" content="A Python Playwright agent that plays a canvas game with only a mouse and a screen: nested iframes, coordinate math, humanlike drags and pixel reading." />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/projects/browser-agent" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/projects/browser-agent" />
+    <meta property="og:title" content="Python Playwright Browser Agent That Reads Pixels | Hassan Naeem" />
+    <meta property="og:description" content="A Python Playwright agent that plays a canvas game with only a mouse and a screen: nested iframes, coordinate math, humanlike drags and pixel reading." />
+    <meta property="og:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Python Playwright Browser Agent That Reads Pixels | Hassan Naeem" />
+    <meta name="twitter:description" content="A Python Playwright agent that plays a canvas game with only a mouse and a screen: nested iframes, coordinate math, humanlike drags and pixel reading." />
+    <meta name="twitter:image" content="https://hassan-naeem.com/preview.png?v=20261125" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://hassan-naeem.com/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Browser Operating Agent",
+          "item": "https://hassan-naeem.com/projects/browser-agent"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Browser Operating Agent",
+      "codeRepository": "https://github.com/Hassan-Naeem-code/Browser-Operating-Agent",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "description": "A Python Playwright agent that operates a canvas web app through nested iframes using pixel sampling and humanlike mouse drags.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/#writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">Browser Operating Agent</li></ol></nav>
+      <h1>Browser Operating Agent: automation without the DOM</h1>
+      <p class="page__lead">A Python agent that drives its own Chromium browser with <strong>no DOM shortcuts and no hidden state</strong>. It finds a game canvas two iframes deep, reads the board from pixels, and plays with humanlike mouse drags.</p>
+      <ul class="page__facts"><li><strong>2</strong><span>nested iframes</span></li><li><strong>~40</strong><span>points per humanlike drag</span></li><li><strong>10×10</strong><span>pixel-sampled grid</span></li><li><strong>MIT</strong><span>open source</span></li></ul>
+      <div class="project__stack"><span>Python</span><span>Playwright</span><span>PIL</span><span>asyncio</span><span>Computer vision</span></div>
+
+      <p><a href="https://github.com/Hassan-Naeem-code/Browser-Operating-Agent" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="sr-only"> (opens in new tab)</span></a> · <a href="https://dev.to/hassannaeem/i-built-a-browser-agent-that-plays-a-game-by-looking-at-pixels-3l86" target="_blank" rel="noopener noreferrer">Walkthrough on dev.to<span class="sr-only"> (opens in new tab)</span></a></p>
+
+      <h2>Why it’s interesting</h2>
+      <p>Most “browser agents” assume the app cooperates, with queryable buttons and readable HTML. Real-world apps often don’t. This agent is deliberately limited to what a person with only a mouse and a screen could do, so the techniques carry over to design tools, in-browser IDEs, CAD apps and legacy internal tools.</p>
+
+      <h2>The four hard parts</h2>
+      <ol>
+        <li><strong>Nested iframes.</strong> The game sits inside a wrapper iframe that contains the real game iframe, each with its own DOM and coordinate system.</li>
+        <li><strong>Canvas rendering.</strong> The board is drawn into an HTML5 <code>&lt;canvas&gt;</code>, which is opaque to the DOM. State has to be read from pixels.</li>
+        <li><strong>Global coordinate math.</strong> <code>bounding_box()</code> returns frame-local positions, while the mouse API expects page-global ones. Every iframe adds another offset.</li>
+        <li><strong>Humanlike mouse dynamics.</strong> Teleported drags don’t register, so each drag is interpolated across about 40 intermediate positions.</li>
+      </ol>
+
+      <h2>Key techniques</h2>
+      <pre><code># Page-global coordinates through nested iframes
+canvas_box = await canvas.bounding_box()
+iframe_box = await nested_iframe_element.bounding_box()
+global_x = iframe_box['x'] + canvas_box['x'] + canvas_box['width'] / 2
+
+# Humanlike drag (~400 ms)
+for i in range(40):
+    await page.mouse.move(src_x + (tgt_x - src_x) * i / 40,
+                          src_y + (tgt_y - src_y) * i / 40)
+    await asyncio.sleep(0.01)</code></pre>
+
+      <h2>Where it goes next</h2>
+      <p>The roadmap is to send the pixel-derived board state to an LLM and let it choose moves, and to classify shapes with a small vision model instead of brightness thresholds. That turns a scripted agent into a perception-and-reasoning loop.</p>
+
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://github.com/Hassan-Naeem-code/Browser-Operating-Agent" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-github-alt"/></svg> View source<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/projects/fresh-leads">Fresh Leads: verified local business leads (case study)</a></li><li><a href="/projects/neural-engine">Neural-Engine: a neural network from scratch in Python</a></li><li><a href="/vitalens">VitaLens: live X-ray mirror in the browser</a></li><li><a href="/emotion-modeling">Emotion Modeling: affect estimation with calibrated uncertainty</a></li><li><a href="/services/ai-agent-development">AI agent & LLM development</a></li><li><a href="/services/react-native-app-development">React Native app development</a></li><li><a href="/services/nextjs-development">Next.js full-stack & SaaS development</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -39,6 +39,18 @@
 - [AI Body Measurement](https://github.com/Hassan-Naeem-code/Body-Measurement): body measurements from one photo with MediaPipe for e-commerce sizing.
 - [CodeLikeBasics](https://code-like-basics.vercel.app): gamified learning platform for 43+ programming languages.
 
+## Services
+
+- [AI agent & LLM development](https://hassan-naeem.com/services/ai-agent-development): tool-calling and multi-agent systems, RAG, MCP connectors, voice agents.
+- [React Native app development](https://hassan-naeem.com/services/react-native-app-development): iOS and Android apps with real-time, payments and AI features.
+- [Next.js full-stack & SaaS development](https://hassan-naeem.com/services/nextjs-development): auth, Stripe billing, Postgres, APIs and AI features.
+
+## Case studies
+
+- [Fresh Leads](https://hassan-naeem.com/projects/fresh-leads): live lead-verification SaaS with an MCP connector.
+- [Neural-Engine](https://hassan-naeem.com/projects/neural-engine): neural network and autograd engine from scratch in Python.
+- [Browser Operating Agent](https://hassan-naeem.com/projects/browser-agent): Playwright agent that operates a canvas app from pixels.
+
 ## Writing
 
 - [My ESP32 gadget crashed every time it refreshed a token](https://dev.to/hassannaeem/my-esp32-gadget-crashed-every-time-it-refreshed-a-token-the-bug-was-in-where-the-tasks-stack-5cp9) (Nov 2026)

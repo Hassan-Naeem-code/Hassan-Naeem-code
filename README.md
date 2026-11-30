@@ -181,7 +181,7 @@ Merged work in projects from Meta, Espressif and Adafruit. Every hardware change
 
 <a href="https://www.fresh-leads.io"><img src="https://hassan-naeem.com/assets/img/projects/freshleads-640.webp" alt="Fresh Leads home page" width="100%" /></a>
 
-Live SaaS that finds local businesses, verifies phones & emails at search time, confirms they're still trading, and scores each one against a buyer playbook. Public API, Stripe billing, required 2FA, 571 passing tests. [Live site](https://www.fresh-leads.io).
+Live SaaS that finds local businesses, verifies phones & emails at search time, confirms they're still trading, and scores each one against a buyer playbook. Public API, Stripe billing, required 2FA, MCP connector for AI apps, 1,590+ tests. [Case study](https://hassan-naeem.com/projects/fresh-leads). [Live site](https://www.fresh-leads.io).
 
 ![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=flat-square&logo=next.js&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white)
 

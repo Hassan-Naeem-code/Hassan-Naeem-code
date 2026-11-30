@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neural Network From Scratch in Python: Neural-Engine | Hassan Naeem</title>
+    <meta name="description" content="A neural network and autograd engine in ~200 lines of pure Python, zero dependencies: backpropagation, an MLP, gradient checks and an interactive guide." />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/projects/neural-engine" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/projects/neural-engine" />
+    <meta property="og:title" content="Neural Network From Scratch in Python: Neural-Engine | Hassan Naeem" />
+    <meta property="og:description" content="A neural network and autograd engine in ~200 lines of pure Python, zero dependencies: backpropagation, an MLP, gradient checks and an interactive guide." />
+    <meta property="og:image" content="https://hassan-naeem.com/assets/img/projects/neural-1280.webp" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Neural Network From Scratch in Python: Neural-Engine | Hassan Naeem" />
+    <meta name="twitter:description" content="A neural network and autograd engine in ~200 lines of pure Python, zero dependencies: backpropagation, an MLP, gradient checks and an interactive guide." />
+    <meta name="twitter:image" content="https://hassan-naeem.com/assets/img/projects/neural-1280.webp" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://hassan-naeem.com/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Neural-Engine",
+          "item": "https://hassan-naeem.com/projects/neural-engine"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Neural-Engine",
+      "codeRepository": "https://github.com/Hassan-Naeem-code/Neural-Engine",
+      "programmingLanguage": "Python",
+      "description": "A neural network and autograd engine in about 200 lines of pure Python with zero dependencies.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "image": "https://hassan-naeem.com/assets/img/projects/neural-1280.webp"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/#writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">Neural-Engine</li></ol></nav>
+      <h1>Neural-Engine: a neural network from first principles</h1>
+      <p class="page__lead">A neural network and autograd engine in about <strong>200 lines of plain Python</strong>, with no libraries. It learns XOR, and it ships with lessons, gradient checks and an interactive guide so you can watch backpropagation happen.</p>
+      <ul class="page__facts"><li><strong>~200</strong><span>lines of Python</span></li><li><strong>0</strong><span>dependencies</span></li><li><strong>2</strong><span>runnable lessons</span></li><li><strong>XOR</strong><span>learned from scratch</span></li></ul>
+      <div class="project__stack"><span>Python</span><span>Autograd</span><span>Backpropagation</span><span>MLP</span><span>Gradient descent</span><span>Interactive guide</span></div>
+
+      <p><a href="https://hassan-naeem-code.github.io/Neural-Engine/guide.html" target="_blank" rel="noopener noreferrer">Open the interactive guide<span class="sr-only"> (opens in new tab)</span></a> · <a href="https://github.com/Hassan-Naeem-code/Neural-Engine" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="sr-only"> (opens in new tab)</span></a></p>
+
+      <h2>Why build it</h2>
+      <p>Frameworks like PyTorch hide the part that matters most: how a network actually learns. Neural-Engine rebuilds that part with nothing but Python, so every number can be traced from the input to the loss and back.</p>
+
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>A <code>Value</code> graph:</strong> every arithmetic operation records its inputs, so the engine can walk the graph backwards and apply the chain rule. That’s automatic differentiation.</li>
+        <li><strong>Neuron → Layer → MLP:</strong> a neuron weighs its inputs, adds a bias and squashes the result with <code>tanh</code>. Layers of neurons stack into a multi-layer perceptron.</li>
+        <li><strong>Training loop:</strong> forward pass, loss, backward pass, then gradient descent, the update at the heart of all training:</li>
+      </ul>
+      <pre><code>weight = weight - learning_rate * gradient</code></pre>
+
+      <h2>Learning path</h2>
+      <pre><code>python3 lessons/01_what_is_a_gradient.py
+python3 lessons/02_backprop_by_hand.py
+python3 test_engine.py   # gradient checks: prove it works
+python3 train.py         # learn XOR</code></pre>
+
+      <h2>The interactive guide</h2>
+      <p>The guide is a single page where you drag sliders on a neuron, roll a ball down a loss curve, try learning rates from “too small” to “blows up”, step through backpropagation and watch a network learn XOR live.</p>
+
+      <h2>What it shows</h2>
+      <p>I build production AI systems on top of LLM APIs, and I want to understand what is underneath them. This project is the foundation: gradients, backpropagation and optimisation, written so someone else can learn them too.</p>
+
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://github.com/Hassan-Naeem-code/Neural-Engine" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-github-alt"/></svg> View source<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/projects/fresh-leads">Fresh Leads: verified local business leads (case study)</a></li><li><a href="/projects/browser-agent">Browser Operating Agent: a pixel-reading Playwright agent</a></li><li><a href="/vitalens">VitaLens: live X-ray mirror in the browser</a></li><li><a href="/emotion-modeling">Emotion Modeling: affect estimation with calibrated uncertainty</a></li><li><a href="/services/ai-agent-development">AI agent & LLM development</a></li><li><a href="/services/react-native-app-development">React Native app development</a></li><li><a href="/services/nextjs-development">Next.js full-stack & SaaS development</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fresh Leads Case Study: Verified Lead Gen SaaS | Hassan Naeem</title>
+    <meta name="description" content="How I built Fresh Leads: a live Next.js + Supabase SaaS that verifies local business leads at search time, with Stripe billing and an MCP connector for AI apps." />
+    <meta name="author" content="Hassan Naeem" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0d17" />
+    <link rel="canonical" href="https://hassan-naeem.com/projects/fresh-leads" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hassan-naeem.com/projects/fresh-leads" />
+    <meta property="og:title" content="Fresh Leads Case Study: Verified Lead Gen SaaS | Hassan Naeem" />
+    <meta property="og:description" content="How I built Fresh Leads: a live Next.js + Supabase SaaS that verifies local business leads at search time, with Stripe billing and an MCP connector for AI apps." />
+    <meta property="og:image" content="https://hassan-naeem.com/assets/img/projects/freshleads-1280.webp" />
+    <meta property="og:site_name" content="Hassan Naeem Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fresh Leads Case Study: Verified Lead Gen SaaS | Hassan Naeem" />
+    <meta name="twitter:description" content="How I built Fresh Leads: a live Next.js + Supabase SaaS that verifies local business leads at search time, with Stripe billing and an MCP connector for AI apps." />
+    <meta name="twitter:image" content="https://hassan-naeem.com/assets/img/projects/freshleads-1280.webp" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261130" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hassan-naeem.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://hassan-naeem.com/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fresh Leads",
+          "item": "https://hassan-naeem.com/projects/fresh-leads"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Fresh Leads",
+      "url": "https://www.fresh-leads.io",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Local business lead generation SaaS that verifies phone numbers and emails at search time and grades each lead for the buyer's product.",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://hassan-naeem.com/#person",
+        "name": "Hassan Naeem",
+        "url": "https://hassan-naeem.com/"
+      },
+      "image": "https://hassan-naeem.com/assets/img/projects/freshleads-1280.webp"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="page__bar">
+      <a href="/" class="nav__logo" aria-label="Hassan Naeem, home"><span class="nav__logo-mark">HN</span><span class="nav__logo-dot">.</span></a>
+      <nav class="page__links" aria-label="Site">
+        <a href="/#projects">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/#writing">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="legal page" id="main">
+      <nav class="page__crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">Fresh Leads</li></ol></nav>
+      <h1>Fresh Leads: local business leads, verified the moment you search</h1>
+      <p class="page__lead">A live SaaS I designed and built end to end. You type a trade and a town, like “dentists in Austin”, and it finds the real businesses, checks that their phone numbers and emails work, confirms they are still trading, and grades each one 0–100 for <strong>what you sell</strong>.</p>
+      <ul class="page__facts"><li><strong>1,590+</strong><span>unit tests</span></li><li><strong>91</strong><span>metro areas indexed</span></li><li><strong>8</strong><span>MCP tools for AI apps</span></li><li><strong>2FA</strong><span>required for everyone</span></li></ul>
+      <div class="project__stack"><span>Next.js 15</span><span>React 19</span><span>TypeScript (strict)</span><span>Supabase Postgres + RLS</span><span>Stripe</span><span>Claude API</span><span>MCP</span><span>Vercel</span></div>
+
+      <p><a href="https://www.fresh-leads.io" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in new tab)</span></a> · Read the engineering write-up: <a href="https://dev.to/hassannaeem/my-crawler-said-1-in-7-websites-were-down-they-werent-and-retrying-made-it-worse-2hf0" target="_blank" rel="noopener noreferrer">My crawler said 1 in 7 websites were down<span class="sr-only"> (opens in new tab)</span></a></p>
+
+      <h2>The problem</h2>
+      <p>People who sell to local businesses, such as web designers, SEO agencies and card-terminal resellers, buy lead lists that were scraped months ago. Half the numbers are dead, and the list is the same for everyone. A dentist with a broken website is a great lead for a web designer and irrelevant to someone selling payment terminals.</p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Find:</strong> real businesses from public maps (OpenStreetMap, Google Places), or from an owned index of 91 metro areas refreshed every 20–30 days.</li>
+        <li><strong>Check:</strong> visits each business website. Is it up, secure, mobile friendly? Does it take bookings or online orders?</li>
+        <li><strong>Grade:</strong> scores each business 0–100 against a <em>buyer playbook</em> (websites, payments, marketing, booking software), with a plain-English reason.</li>
+        <li><strong>Verify on open:</strong> when a customer opens a lead, the phone line is ring-tested and the mailbox is checked. If both are dead, the customer isn’t charged.</li>
+        <li><strong>Act:</strong> AI-drafted first email built only from that business’s checked findings, CSV/Excel/PDF export, and push to HubSpot, Salesforce, GoHighLevel or any webhook.</li>
+      </ul>
+
+      <h2>Architecture</h2>
+      <p>One Next.js application on Vercel serves the marketing site, the dashboard, an operator panel, a public REST API and an MCP connector. All state lives in one Supabase Postgres database. The dashboard, REST API and MCP connector share <strong>one code path</strong>: an API key or MCP token is just another way to resolve “who is this user”, so a machine caller can never do more than the same customer can on screen.</p>
+
+      <h2>Key engineering decisions</h2>
+      <div class="page__table"><table>
+        <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Money rules live in Postgres, not app code</td><td>“Never charge twice” and “never double-grant a redelivered webhook” must hold across concurrent serverless instances. A unique index holds; an <code>if</code> in TypeScript doesn’t.</td></tr>
+          <tr><td>Idempotent paid actions</td><td>Unlocks are keyed on (user, business) and credit grants on the Stripe session, so retries, double-clicks and redeliveries are no-ops.</td></tr>
+          <tr><td>Expensive checks at unlock, not at search</td><td>A search can return 500 businesses. Only the few that are opened pay for phone and mailbox verification.</td></tr>
+          <tr><td>Owned business index for big metros</td><td>Discovery from our own table takes 2.6–5.1 s against about 11 s for a rate-limited public API.</td></tr>
+          <tr><td>Stripe webhook is the only source of truth</td><td>It re-reads the purchase from Stripe rather than trusting the payload. A valid signature proves who sent it, not that the session exists.</td></tr>
+          <tr><td>Fail closed on spend, fail open on limits</td><td>Anything that spends money refuses when in doubt. A rate limiter that can’t reach the database lets the request through.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Built for AI agents: the MCP connector</h2>
+      <p>Customers can connect Fresh Leads to <strong>Claude, ChatGPT or Cursor</strong> and ask, “find me 20 dentists in Austin with no website and open the best 5.” Sign-in uses a stateless OAuth flow (HMAC-signed clients and codes, the token is an ordinary revocable API key). Because an AI reading business websites can be prompt-injected, an AI can spend <strong>at most 30 credits per action</strong>, checked before it runs and failing closed, and it can never pay on its own. Slow searches return a ticket immediately and keep running in the background.</p>
+
+      <h2>Security</h2>
+      <ul>
+        <li>Two-factor sign-in is required for every account: authenticator app, email or SMS code, or a passkey.</li>
+        <li>Customer data is isolated with Postgres row-level security, not just hidden in the UI.</li>
+        <li>Passwords and API keys are stored hashed. Cards are handled by Stripe only.</li>
+        <li>Nonce-based Content Security Policy, and every staff action on an account is logged.</li>
+      </ul>
+
+      <h2>A lesson from production</h2>
+      <p>The crawler reported about <strong>14% of websites as “down”</strong> when they were really blocking datacentre IP addresses. Measuring the retry stage showed it recovered <strong>zero</strong> of them while costing 22% of every search, so I deleted it. The fix was to keep the network error code and make “reachable” three-valued: proven down, up, or unknown. <a href="https://dev.to/hassannaeem/my-crawler-said-1-in-7-websites-were-down-they-werent-and-retrying-made-it-worse-2hf0" target="_blank" rel="noopener noreferrer">Full write-up on dev.to<span class="sr-only"> (opens in new tab)</span></a>.</p>
+
+      <h2>Testing</h2>
+      <p>Every Vercel build runs a guard, typecheck, lint and the unit suite (1,590+ tests covering scoring, deduplication, access rules, pricing, TOTP against RFC vectors, passkey attacks, the MCP protocol and the OAuth rules). Separate SQL tests run the credit functions against a throwaway Postgres to prove double unlocks, redelivered webhooks and parallel spend are safe.</p>
+
+      <div class="page__cta"><a class="btn btn--primary" href="/#contact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-envelope"/></svg> Get in touch</a><a class="btn btn--ghost" href="https://www.fresh-leads.io" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg?v=20261116b#i-external-link-alt"/></svg> Open Fresh Leads<span class="sr-only"> (opens in new tab)</span></a></div>
+      <aside class="page__more"><h2>More work</h2><ul><li><a href="/projects/neural-engine">Neural-Engine: a neural network from scratch in Python</a></li><li><a href="/projects/browser-agent">Browser Operating Agent: a pixel-reading Playwright agent</a></li><li><a href="/vitalens">VitaLens: live X-ray mirror in the browser</a></li><li><a href="/emotion-modeling">Emotion Modeling: affect estimation with calibrated uncertainty</a></li><li><a href="/services/ai-agent-development">AI agent & LLM development</a></li><li><a href="/services/react-native-app-development">React Native app development</a></li><li><a href="/services/nextjs-development">Next.js full-stack & SaaS development</a></li></ul></aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__brand">
+          <span class="gradient-text">Hassan Naeem</span>
+          <span class="footer__tagline">AI Engineer · Software Engineer @ Ally Financial</span>
+        </div>
+        <p class="footer__copy">© 2026 Hassan Naeem · <a href="/">Portfolio</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
