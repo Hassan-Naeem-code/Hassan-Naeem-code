@@ -156,7 +156,8 @@ Merged work in projects from Meta, Espressif and Adafruit. Every hardware change
 
 | Project | Contribution | Status |
 |---|---|---|
-| **Meta · [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk)** | [Show a typed turn's reply one message at a time](https://github.com/facebookincubator/muse-gadget-sdk/pull/510) (interleaved streaming output) | ✅ Merged |
+| **Meta · [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk)** | [Fix a boot crash loop behind a Wi-Fi proxy](https://github.com/facebookincubator/muse-gadget-sdk/pull/564): moved 2 KB auth headers off the stack, found with build-time stack analysis | 🔄 In review |
+| | [Show a typed turn's reply one message at a time](https://github.com/facebookincubator/muse-gadget-sdk/pull/510) (interleaved streaming output) | ✅ Merged |
 | | [Show Muse's Markdown replies as plain text](https://github.com/facebookincubator/muse-gadget-sdk/pull/454) on device screens | ✅ Merged |
 | | [AIPI Lite: put setup stacks and static buffers in PSRAM](https://github.com/facebookincubator/muse-gadget-sdk/pull/445) | ✅ Merged |
 | | [Build the host tests on macOS](https://github.com/facebookincubator/muse-gadget-sdk/pull/417) | ✅ Merged |
@@ -167,6 +168,7 @@ Merged work in projects from Meta, Espressif and Adafruit. Every hardware change
 | **Adafruit · [CircuitPython](https://github.com/adafruit/circuitpython)** | [Add the Waveshare ESP32-S3-Touch-AMOLED-1.75 and 1.75C](https://github.com/adafruit/circuitpython/pull/11960) | ✅ Merged |
 | | [Download pages on circuitpython.org](https://github.com/adafruit/circuitpython-org/pull/1851) | ✅ Merged |
 | **Invertase · [React Native Firebase](https://github.com/invertase/react-native-firebase)** | [Firestore pipelines: send Bytes and VectorValue constants as bytes and vectors](https://github.com/invertase/react-native-firebase/pull/9531) on iOS, Android and web | 🔄 In review |
+| **Software Mansion · [react-native-svg](https://github.com/software-mansion/react-native-svg)** | [Let gradients take their stops from `href`](https://github.com/software-mansion/react-native-svg/pull/3147) (issue open since 2019) on iOS, macOS and Android | 🔄 In review |
 | **Linux Foundation · [Zephyr RTOS](https://github.com/zephyrproject-rtos/zephyr)** | [Board support for the ESP32-S3-Touch-AMOLED-1.75C](https://github.com/zephyrproject-rtos/zephyr/pull/126860) | 🔄 In review |
 | **[PlatformIO](https://github.com/platformio/platform-espressif32)** | [Add the 1.75 and 1.75C boards](https://github.com/platformio/platform-espressif32/pull/1796) | 🔄 In review |
 
