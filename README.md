@@ -156,7 +156,7 @@ Merged work in projects from Meta, Espressif and Adafruit. Every hardware change
 
 | Project | Contribution | Status |
 |---|---|---|
-| **Meta · [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk)** | [Fix a boot crash loop behind a Wi-Fi proxy](https://github.com/facebookincubator/muse-gadget-sdk/pull/564): moved 2 KB auth headers off the stack, found with build-time stack analysis | 🔄 In review |
+| **Meta · [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk)** | [Fix a boot crash loop behind a Wi-Fi proxy](https://github.com/facebookincubator/muse-gadget-sdk/pull/564): moved 2 KB auth headers off the stack, found with build-time stack analysis | ✅ Merged |
 | | [Show a typed turn's reply one message at a time](https://github.com/facebookincubator/muse-gadget-sdk/pull/510) (interleaved streaming output) | ✅ Merged |
 | | [Show Muse's Markdown replies as plain text](https://github.com/facebookincubator/muse-gadget-sdk/pull/454) on device screens | ✅ Merged |
 | | [AIPI Lite: put setup stacks and static buffers in PSRAM](https://github.com/facebookincubator/muse-gadget-sdk/pull/445) | ✅ Merged |
